@@ -1,7 +1,7 @@
-# MERQIVOC Cashier
+# Merqivoc Cashier
 
 ## Introduction
-MERQIVOC Cashier is an offline-first point of sale (POS) app for Android, made for small shops, cafes and food stalls.
+Merqivoc Cashier is an offline-first point of sale (POS) app for Android, made for small shops, cafes and food stalls.
 
 ## Overview
 It handles sales, products, stock and reports on a single device, with no account or server.

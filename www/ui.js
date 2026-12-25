@@ -14,5 +14,5 @@ const aturUi=settings;settings=()=>{aturUi();const cari=s=>view.querySelector(s)
  const tp=view.querySelector('#tp').parentElement,sec=document.createElement('section');sec.className='kartu';sec.innerHTML='<h2>Tampilan</h2>';sec.append(tp);
  const tentang=view.querySelector('img.logo').closest('section'),db=cari('#ex');
  db.insertAdjacentHTML('beforeend',`<p><small>Database: IndexedDB, ${data.produk.length} produk, ${(data.trx||[]).length} transaksi</small></p>`);
- tentang.insertAdjacentHTML('beforeend',`<p><small>MERQIVOC Cashier ${esc(window.VERSI||'dev')}<br>Developer: fathul-oi<br>Open source: Capacitor (MIT), html5-qrcode (Apache-2.0), qrcode.js (MIT), jsQR (Apache-2.0), Lucide (ISC)</small></p>`);
+ tentang.insertAdjacentHTML('beforeend',`<p><small>Merqivoc Cashier ${esc(window.VERSI||'dev')}<br>Developer: fathul-oi<br>Open source: Capacitor (MIT), html5-qrcode (Apache-2.0), qrcode.js (MIT), jsQR (Apache-2.0), Lucide (ISC)</small></p>`);
  for(const [judul,ik,isi] of [['Umum','umum',[cari('#bh'),cari('#t'),sec,cari('#qsv'),cari('#lp'),cari('#fm')]],['Keamanan','perisai',[cari('#pa')]],['Data','data',[db]],['Tentang','info',[tentang]]]){view.insertAdjacentHTML('beforeend',`<div class="kat">${svg(ik)}<span>${judul}</span></div>`);view.append(...isi.filter(Boolean))}};
