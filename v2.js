@@ -1,0 +1,52 @@
+// Karyawan ber-PIN di kasir & stok, mode antrian, dan tur pengenalan
+const petugas=()=>(data.staf||[]).filter(s=>s.aktif&&s.pin),label2=s=>esc(s.nama+(s.jabatan?' · '+s.jabatan:''));
+const opsiStaf=pilih=>'<option value="">Pilih karyawan</option>'+petugas().map(s=>`<option value="${esc(s.id)}" ${s.nama==pilih?'selected':''}>${label2(s)}</option>`).join('');
+async function pinStaf(id){const s=petugas().find(x=>x.id==id);if(!s)return null;const ok=await masukStaf(s);tutupLayar();if(ok)await save();return ok?s:null}
+const antriBaru=()=>Math.max(0,...(data.trx||[]).filter(t=>tgl(t.waktu)==tgl(Date.now())).map(t=>t.antri||0))+1;
+const tautLama=taut;taut=()=>{const x=tautLama();if(data.mode=='antrian'){x.antri=antriBaru();const n=$('#pl')?.value.trim();if(n)x.pelanggan=n}return x};
+const kasirV=kasir;kasir=()=>{kasirV();
+ if(petugas().length){const lama=$('#ks'),s=document.createElement('select');s.id='ks';s.innerHTML=opsiStaf(data.kasirAktif);
+  if(data.sesi=='owner')s.insertAdjacentHTML('beforeend',`<option value="owner" ${data.kasirAktif=='Pemilik'?'selected':''}>Pemilik</option>`);
+  // nilai yang dibaca bagian lain adalah nama, bukan id
+  for(const o of s.options){o.dataset.id=o.value;o.value=o.value=='owner'?'Pemilik':petugas().find(p=>p.id==o.value)?.nama||''}
+  lama.replaceWith(s);view.querySelector('label[for=ks]').textContent='Kasir yang melayani';
+  s.onchange=async()=>{const id=s.selectedOptions[0].dataset.id;let nama='Pemilik';
+   if(id!='owner'){const p=await pinStaf(id);if(!p)return kasir();nama=p.nama;data.sesi=p.id;if(!shiftAktif(nama))(data.shift||=[]).push({id:'s'+Date.now().toString(36),nama,mulai:Date.now(),selesai:0})}
+   data.kasirAktif=nama;await save();terapkan();kasir()}}
+ if(data.mode=='antrian')$('#pay').parentElement.insertAdjacentHTML('beforebegin',`<div class="kartu"><b>Antrian berikutnya: ${antriBaru()}</b><label for="pl">Nama pelanggan (opsional)</label><input id="pl" maxlength="30"></div>`)};
+const listV=list;list=()=>{listV();const b=$('#st3');if(!b||!petugas().length)return;
+ b.parentElement.insertAdjacentHTML('beforebegin',`<label for="so">Petugas stok</label><select id="so">${opsiStaf()}</select>`);
+ b.onclick=async()=>{const p=data.produk.find(p=>p.id==$('#sp').value),n=+$('#sn').value,id=$('#so').value;if(!p||!Number.isInteger(n)||n<1)return say('Pilih barang dan isi jumlahnya.');if(!id)return say('Pilih petugas stok dulu.');
+  const s=await pinStaf(id);if(!s)return;p.stok+=n;(data.stokLog||=[]).push({waktu:Date.now(),nama:p.nama,n,oleh:s.nama+(s.jabatan?' · '+s.jabatan:'')});await save();list();say('Stok '+p.nama+' bertambah '+n+'.')}};
+const formV=form;form=p=>{formV(p);if(p&&petugas().length&&peranKini()!='owner')$('#s').readOnly=true};
+const F2=[['jabatan','Jabatan','Contoh: Barista, Kasir, Gudang','text'],['telp','Nomor telepon','Contoh: 0812 3456 7890','tel'],['alamat','Alamat','Contoh: Jl. Melati No. 5','text']];
+const karyawanV=karyawan;karyawan=e=>{karyawanV(e);const simpan=$('#ks2');if(!simpan)return;
+ view.querySelectorAll('.item').forEach(el=>{const s=data.staf.find(x=>x.id==el.querySelector('[data-e]')?.dataset.e);if(!s)return;el.classList.add('staf');if(s.jabatan)el.querySelector('small').insertAdjacentHTML('beforebegin',`<span>${esc(s.jabatan)}</span><br>`)});
+ simpan.parentElement.insertAdjacentHTML('beforebegin',F2.map(([k,l,c,t])=>`<label for="f_${k}">${l}</label><input id="f_${k}" type="${t}" placeholder="${c}" value="${esc(e?.[k]||'')}">`).join(''));
+ for(const b of [simpan,$('#kr')].filter(Boolean)){const asli=b.onclick;b.onclick=async()=>{const nama=$('#kn').value.trim(),isi=Object.fromEntries(F2.map(([k])=>[k,$('#f_'+k).value.trim()])),sebelum=data.staf;await asli();
+  if(data.staf===sebelum)return;Object.assign(data.staf.find(x=>x.nama==nama)||{},isi);await save();karyawan()}}};
+const settingsV=settings;settings=()=>{settingsV();view.querySelector('.kat').insertAdjacentHTML('afterend',`<section class="kartu"><h2>Model kasir</h2><select id="mk2" aria-label="Model kasir"><option value="">Supermarket (tanpa antrian)</option><option value="antrian">Antrian dan nama pelanggan</option></select><div class="row"><button class="alt" id="tur">Lihat petunjuk aplikasi</button></div></section>`);
+ $('#mk2').value=data.mode||'';$('#mk2').onchange=async e=>{data.mode=e.target.value;await save();say('Pengaturan tersimpan.')};$('#tur').onclick=tur};
+const berandaV=beranda;beranda=()=>{berandaV();if(data.mode=='antrian')view.querySelector('.stats').insertAdjacentHTML('beforeend',`<div class="stat"><small>Antrian hari ini</small><b>${antriBaru()-1}</b></div>`)};
+Object.assign(EN,Object.fromEntries(`Pilih karyawan~Choose employee
+Kasir yang melayani~Serving cashier
+Nama pelanggan (opsional)~Customer name (optional)
+Petugas stok~Stock staff
+Pilih petugas stok dulu.~Choose the stock staff first.
+Contoh: Barista, Kasir, Gudang~e.g. Barista, Cashier, Warehouse
+Contoh: 0812 3456 7890~e.g. 0812 3456 7890
+Contoh: Jl. Melati No. 5~e.g. 5 Melati Street
+Model kasir~Cashier mode
+Supermarket (tanpa antrian)~Supermarket (no queue)
+Antrian dan nama pelanggan~Queue and customer name
+Lihat petunjuk aplikasi~Show app tour
+Pengaturan tersimpan.~Settings saved.
+Antrian hari ini~Queue today`.split('\n').map(x=>x.split('~'))));
+POLA.push([/^Antrian berikutnya: /,'Next queue number: '],[/^ANTRIAN /,'QUEUE '],[/^Pelanggan: /,'Customer: ']);
+function tur(){const L=BHS=='en'?[['Welcome','A short tour of the main features.'],['Menu ☰','Open every page from here.'],['Cashier','Pick products, take cash or QRIS, print the receipt.'],['Products & stock','Add items, prices, barcodes and incoming stock.'],['Employees','Add staff with a PIN so sales and stock are recorded by name.'],['Reports','See sales and profit.'],['Settings','Store profile, cashier mode, PIN, language and backup. Back up regularly.']]
+ :[['Selamat datang','Kenali fitur utama secara singkat.'],['Menu ☰','Semua halaman dibuka dari sini.'],['Kasir','Pilih barang, terima tunai atau QRIS, lalu cetak struk.'],['Produk & stok','Tambah barang, harga, barcode, dan stok masuk.'],['Karyawan','Daftarkan karyawan dengan PIN agar penjualan dan stok tercatat atas namanya.'],['Laporan','Lihat penjualan dan keuntungan.'],['Pengaturan','Profil toko, model kasir, PIN, bahasa, dan cadangan. Cadangkan data secara rutin.']];
+ let i=0;const d=document.createElement('div');d.id='baru';document.body.append(d);const selesai=()=>{d.remove();localStorage.setItem('merqivoc-tur','1')};
+ const gambar=()=>{const en=BHS=='en';d.innerHTML=`<div class="stat"><small>${i+1}/${L.length}</small><h2>${L[i][0]}</h2><p>${L[i][1]}</p><div class="row"><button id="tl">${i<L.length-1?(en?'Next':'Lanjut'):(en?'Start':'Mulai')}</button><button class="alt" id="tx">${en?'Skip':'Lewati'}</button></div></div>`;$('#tl').onclick=()=>++i<L.length?gambar():selesai();$('#tx').onclick=selesai};gambar()}
+document.head.insertAdjacentHTML('beforeend','<style>#balik{display:none!important}button{overflow-wrap:normal}.item.staf{flex-wrap:wrap}.item.staf>div{flex-basis:100%}.item.staf button{flex:1;white-space:nowrap;padding:8px}</style>');
+// Dipanggil terakhir; tur hanya muncul sekali setelah bahasa dipilih
+muat().then(()=>{if(db&&BHS&&!localStorage.getItem('merqivoc-tur'))tur()});
