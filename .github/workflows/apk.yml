@@ -1,4 +1,4 @@
-name: Buat APK MERQIVOC Cashier
+name: Buat APK Merqivoc Cashier
 on:
   workflow_dispatch:
     inputs:
@@ -43,4 +43,4 @@ jobs:
           $BT/zipalign -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk rata.apk
           $BT/apksigner sign --ks "$RUNNER_TEMP/merqivoc.p12" --ks-pass env:SANDI --out MERQIVOC.apk rata.apk
       - name: Terbitkan rilis
-        run: gh release create "v$VERSI" MERQIVOC.apk --title "MERQIVOC Cashier v$VERSI" --notes-file CATATAN.md
+        run: gh release create "v$VERSI" MERQIVOC.apk --title "Merqivoc Cashier v$VERSI" --notes-file CATATAN.md
