@@ -35,5 +35,3 @@ const kasirM=kasir;kasir=()=>{kasirM();if(!data.fitur?.meja)return;const k=(data
  if(k){$('#sm').onclick=async()=>{k.keranjang={...cart};await save();cart={};mejaPilih='';show('meja')};$('#lp2').onclick=()=>{mejaPilih='';cart={};kasir()}}else $('#pm').onclick=()=>show('meja')};
 const aturM=settings;settings=()=>{aturM();view.insertAdjacentHTML('beforeend',`<section class="kartu"><h2>Fitur</h2><label class="item"><input type="checkbox" id="fm" ${data.fitur?.meja?'checked':''}><div>Aktifkan manajemen meja<br><small>Untuk kafe dan rumah makan. Menampilkan menu Meja dan Reservasi.</small></div></label></section>`);$('#fm').onchange=async e=>{data.fitur={...data.fitur,meja:e.target.checked};await save();terapkan()}};
 const balik=$('#balik');balik.onclick=()=>tombolKembali();new MutationObserver(()=>balik.hidden=!!view.querySelector('#gk')).observe(view,{childList:true});
-// Dipanggil terakhir, setelah semua modul di atas terpasang
-muat();
