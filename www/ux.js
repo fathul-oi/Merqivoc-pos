@@ -9,7 +9,7 @@ const berandaUx=beranda;beranda=()=>{berandaUx();const gk=$('#gk'),baris=gk.pare
 // Pengaturan: satu kelompok tampil, dipilih lewat ubin ikon
 let tabAtur=0;
 const settingsUx=settings;settings=()=>{settingsUx();
- const grup=[];for(const el of [...view.children]){if(el.classList.contains('kat'))grup.push({kepala:el,isi:[]});else grup.at(-1)?.isi.push(el)}
+ aturUlang();const grup=[];for(const el of [...view.children]){if(el.classList.contains('kat'))grup.push({kepala:el,isi:[]});else grup.at(-1)?.isi.push(el)}
  const bar=document.createElement('div');bar.className='ubin tab';view.prepend(bar);
  const pilih=n=>{tabAtur=n;grup.forEach((g,i)=>g.isi.forEach(el=>el.classList.toggle('sembunyi',i!=n)));[...bar.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n))};
  grup.forEach((g,i)=>{g.kepala.classList.add('sembunyi');const b=document.createElement('button');b.type='button';b.append(g.kepala.querySelector('svg').cloneNode(true),g.kepala.querySelector('span').cloneNode(true));b.onclick=()=>pilih(i);bar.append(b)});
@@ -81,27 +81,6 @@ const settingsLogo=settings;settings=()=>{settingsLogo();const lg=$('#lg');if(!l
 const pakaiLama=pakaiTema;pakaiTema=()=>{pakaiLama();document.documentElement.toggleAttribute('data-kaca',!!tema.kaca)};gelap.onchange=pakaiTema;pakaiTema();
 const tampilanUx=tampilan;tampilan=()=>{tampilanUx();$('#md').insertAdjacentHTML('afterend','<label class="item"><input type="checkbox" id="kaca"><div>Liquid glass<br><small>Panel tembus pandang dan buram seperti kaca.</small></div></label>');
  $('#kaca').checked=!!tema.kaca;$('#kaca').onchange=e=>{tema.kaca=e.target.checked;pakaiTema()}};
-
-// Denah meja: tiga bentuk, posisi bisa digeser, ada penanda kasir
-const BENTUK={persegi:['Persegi',22,22],panjang:['Persegi panjang',36,18],lingkaran:['Lingkaran',22,22]};
-let ubahDenah=false,mejaEdit='';
-denah=()=>{const meja=(data.meja||[]).slice().sort((a,b)=>a.no-b.no),kp=data.denahKasir||{x:2,y:1};
- const letak=meja.map((m,i)=>({m,x:m.x??Math.min(2+(i%3)*33,98-(BENTUK[m.bentuk]||BENTUK.persegi)[1]),y:m.y??16+Math.floor(i/3)*26,u:BENTUK[m.bentuk]||BENTUK.persegi}));
- for(const l of letak)l.x=Math.min(l.x,100-l.u[1]);
- const T=Math.max(120,...letak.map(l=>l.y+l.u[2]+12)),gaya=(x,y,w,h)=>`left:${x}%;top:${y/T*100}%;width:${w}%;height:${h/T*100}%`,dipilih=meja.find(m=>m.id==mejaEdit);
- view.innerHTML=`<h2>Denah meja</h2><div class="row"><button id="ed" class="${ubahDenah?'':'alt'}">${ubahDenah?'Selesai mengatur':'Edit tata letak'}</button><button class="alt" id="tm">Tambah meja</button></div>
- ${ubahDenah?`<p><small>Geser meja atau kasir ke posisinya. Ketuk meja untuk memilih bentuk.</small></p>${dipilih?`<div class="row">${Object.entries(BENTUK).map(([k,v])=>`<button class="${(dipilih.bentuk||'persegi')==k?'':'alt'}" data-b="${k}">${v[0]}</button>`).join('')}</div>`:''}`:''}
- <div class="lantai${ubahDenah?' atur':''}" style="aspect-ratio:100/${T}"><button class="meja kasirnya" data-kasir style="${gaya(kp.x,kp.y,34,11)}"><b>Kasir</b></button>${letak.map(({m,x,y,u})=>{const [l,w]=status(m);return `<button class="meja ${m.bentuk||'persegi'}${m.id==mejaEdit&&ubahDenah?' pilihan':''}" data-m="${esc(m.id)}" style="${gaya(x,y,u[1],u[2])};background:${w}"><b>Meja ${esc(m.no)}</b><small>${l}</small></button>`}).join('')}</div>`;
- $('#ed').onclick=()=>{ubahDenah=!ubahDenah;mejaEdit='';denah()};$('#tm').onclick=async()=>{if(await kelola())formMeja()};
- view.querySelectorAll('[data-b]').forEach(b=>b.onclick=async()=>{dipilih.bentuk=b.dataset.b;await save();denah()});
- const lantai=view.querySelector('.lantai');
- lantai.querySelectorAll('.meja').forEach(el=>{const m=meja.find(x=>x.id==el.dataset.m);
-  if(!ubahDenah){el.onclick=()=>m?detailMeja(m.id):show('kasir');return}
-  let awal;el.onpointerdown=e=>{const r=lantai.getBoundingClientRect();awal={cx:e.clientX,cy:e.clientY,x:el.offsetLeft,y:el.offsetTop,r,geser:false};el.setPointerCapture(e.pointerId)};
-  el.onpointermove=e=>{if(!awal)return;const dx=e.clientX-awal.cx,dy=e.clientY-awal.cy;if(Math.hypot(dx,dy)>6)awal.geser=true;if(!awal.geser)return;
-   el.style.left=Math.max(0,Math.min(awal.x+dx,awal.r.width-el.offsetWidth))/awal.r.width*100+'%';el.style.top=Math.max(0,Math.min(awal.y+dy,awal.r.height-el.offsetHeight))/awal.r.height*100+'%'};
-  el.onpointercancel=()=>{awal=null;denah()};
-  el.onpointerup=async()=>{if(!awal)return;const {geser,r}=awal;awal=null;if(geser){const p={x:el.offsetLeft/r.width*100,y:el.offsetTop/r.width*100};if(m)Object.assign(m,p);else data.denahKasir=p;await save()}if(m)mejaEdit=m.id;denah()}})};
 
 document.head.insertAdjacentHTML('beforeend',`<style>
 .catur{background:repeating-conic-gradient(#bbb 0 25%,#fff 0 50%) 0 0/20px 20px}#potong input[type=range]{padding:0}

@@ -1,6 +1,6 @@
 // Fase 3-4: detail karyawan, shift, kinerja, ringkasan periode
 const jam=w=>new Date(w).toLocaleString(BRAND.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),lama=ms=>Math.floor(ms/36e5)+' j '+Math.floor(ms%36e5/6e4)+' m';
-const shiftAktif=n=>(data.shift||[]).find(s=>s.nama==n&&!s.selesai),trxShift=s=>(data.trx||[]).filter(t=>t.shift==s.id),jumlah=a=>a.reduce((x,t)=>x+t.total,0);
+const shiftAktif=n=>(data.shift||[]).find(s=>s.nama==n&&!s.selesai),trxShift=s=>(data.trx||[]).filter(t=>t.shift==s.id),jumlah=a=>a.reduce((x,t)=>x+t.total-(t.utang||0),0);
 const bolehJual=()=>{if(['admin','kasir'].includes(peranKini())&&!shiftAktif(data.kasirAktif)){say('Tekan Mulai shift dulu.');return false}return true};
 function awalPeriode(p){const d=new Date();d.setHours(0,0,0,0);if(p=='minggu')d.setDate(d.getDate()-(d.getDay()+6)%7);if(p=='bulan')d.setDate(1);return tgl(d)}
 function pilihPeriode(box,pakai){box.innerHTML=`<select aria-label="Periode"><option value="hari">Hari ini</option><option value="minggu">Minggu ini</option><option value="bulan">Bulan ini</option><option value="khusus">Rentang tanggal</option></select><div class="row" hidden><input type="date" aria-label="Dari"><input type="date" aria-label="Sampai"></div>`;

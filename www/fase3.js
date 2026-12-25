@@ -1,0 +1,93 @@
+IK.pensil||='M4 20h4L20 8l-4-4L4 16zM14 6l4 4';IK.kotak||='M4 4h16v16H4z';
+const lembar=(isi)=>{const d=document.createElement('div');d.id='pilihan';d.innerHTML=`<div role="dialog" aria-modal="true">${isi}<button type="button" class="alt tutup">Batal</button></div>`;document.body.append(d);return d};
+
+// Lunas / Belum lunas (kasbon)
+function statusBayar(tot,bayar){return new Promise(ok=>{const d=lembar(`<h2>Total ${rp(tot)}</h2><p>${bayar<tot?'Kurang '+rp(tot-bayar):'Kembalian '+rp(bayar-tot)}</p><button class="lunas" ${bayar<tot?'disabled':''}>Lunas</button><button class="belum" ${bayar<tot?'':'disabled'}>Belum lunas</button><div id="hu" hidden><label for="hn">Nama</label><input id="hn"><label for="hh">No. HP</label><input id="hh" type="tel"><label for="ha">Alamat</label><input id="ha"><button class="belum" id="hs">Simpan kasbon</button></div>`),selesai=v=>{d.remove();ok(v)};
+ d.onclick=e=>{if(e.target==d||e.target.closest('.tutup'))selesai(null)};d.querySelector('.lunas').onclick=()=>selesai({tunai:bayar,kembali:bayar-tot});d.querySelector('.belum').onclick=()=>$('#hu').hidden=false;
+ d.querySelector('#hs').onclick=()=>{const [nama,hp,alamat]=['hn','hh','ha'].map(i=>$('#'+i).value.trim());if(!nama||!hp||!alamat)return say('Isi nama, No. HP, dan alamat.');selesai({tunai:bayar,kembali:0,utang:tot-bayar,hutang:{nama,hp,alamat}})}})}
+let tabRiwayat=0;const riwayatL=riwayat;riwayat=()=>{riwayatL();const bar=document.createElement('div');bar.className='row dua';view.querySelector('h2').after(bar);
+ const saring=()=>{view.querySelectorAll('#rw .item').forEach(el=>{const t=data.trx[el.querySelector('[data-i]').dataset.i];el.classList.toggle('sembunyi',!!t.utang!=!!tabRiwayat)});[...bar.children].forEach((b,i)=>b.className=i==tabRiwayat?'':'alt')};
+ ['Lunas','Belum lunas'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tabRiwayat=i;saring()};bar.append(b)});new MutationObserver(saring).observe($('#rw'),{childList:true});saring()};
+const detailL=detail;detail=i=>{detailL(i);const t=data.trx[i];if(!t.utang)return;view.querySelector('.total').insertAdjacentHTML('afterend',`<div class="kartu"><b>Belum lunas: ${rp(t.utang)}</b><p>${esc(t.hutang.nama)}, ${esc(t.hutang.hp)}<br>${esc(t.hutang.alamat)}</p><button class="lunas" id="ln">Tandai lunas</button></div>`);
+ $('#ln').onclick=async e=>{if(!e.target.dataset.ya){e.target.dataset.ya=1;return e.target.textContent='Ketuk lagi: uang '+rp(t.utang)+' diterima'}t.tunai+=t.utang;delete t.utang;delete t.hutang;t.lunasPada=Date.now();await save();detail(i)}};
+
+// Pengaturan: Profil tersendiri, QRIS ke Keamanan, Tentang di bawah Umum
+const UANG={IDR:['Rp','id-ID'],USD:['$','en-US'],EUR:['€','de-DE'],MYR:['RM','ms-MY'],SGD:['S$','en-SG'],JPY:['¥','ja-JP'],SAR:['SR ','en-US']};
+const pakaiUang=()=>{[BRAND.simbol,BRAND.locale]=UANG[data.uang]||UANG.IDR};
+function aturUlang(){const kartuDari=s=>$(s)?.closest('.kartu'),kat=[...view.querySelectorAll(':scope>.kat')];if(kat.length<4)return;const [umum,aman,,tentang]=kat;
+ const profil=kartuDari('#t'),tampil=kartuDari('#tp'),qris=kartuDari('#qf'),baru=$('#tp')?.nextElementSibling;
+ const kp=umum.cloneNode(true);kp.querySelector('span').textContent='Profil';kp.querySelector('svg').innerHTML='<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>';aman.before(kp,profil);
+ aman.after(qris);kartuDari('#lp')?.remove();
+ const mu=document.createElement('section');mu.className='kartu';mu.innerHTML=`<h2>Mata uang</h2><select id="mu" aria-label="Mata uang">${Object.keys(UANG).map(k=>`<option value="${k}">${k} (${UANG[k][0].trim()})</option>`).join('')}</select>`;kp.before(mu);
+ let el=tentang.nextElementSibling;const sisa=[];while(el){sisa.push(el);el=el.nextElementSibling}if(baru&&baru.tagName=='BUTTON')sisa.push(baru);kp.before(...sisa);tentang.remove();tampil?.remove();
+ $('#mu').value=data.uang||'IDR';$('#mu').onchange=async e=>{data.uang=e.target.value;pakaiUang();await save()};
+ const p=[...view.querySelectorAll('button')].find(b=>/petunjuk|app tour/i.test(b.textContent));if(p)p.innerHTML='<b class="tanya">?</b> Panduan Aplikasi'}
+
+// Dashboard, promo, kategori berikon
+const ikonKat=k=>data.ikonKat?.[k]?`<img class="ik-kat" src="${esc(data.ikonKat[k])}" alt="">`:'';
+const chipsL=chips;chips=p=>{chipsL(p);const hias=()=>$('#ch')?.querySelectorAll('[data-k]').forEach(b=>{if(!b.querySelector('img'))b.insertAdjacentHTML('afterbegin',ikonKat(b.dataset.k))});hias();$('#ch')?.addEventListener('click',hias)};
+const formL=form;form=p=>{formL(p);if(peranKini()&&peranKini()!='owner'){const b=$('#b');b.value=b.value||0;b.hidden=true;view.querySelector('label[for=b]').hidden=true}
+ $('#kt').insertAdjacentHTML('afterend','<label for="ik">Ikon kategori (dari galeri, opsional)</label><input id="ik" type="file" accept="image/*">');
+ $('#ik').onchange=async e=>{const f=e.target.files[0],k=$('#kt').value.trim();e.target.value='';if(!f)return;if(!k)return say('Isi nama kategori dulu.');const g=await potong(f);if(g){(data.ikonKat||={})[k]=g;await save();say('Ikon kategori tersimpan.')}}};
+const listL=list;list=()=>{listL();const hias=()=>$('#l').querySelectorAll('.item').forEach(el=>{const p=data.produk.find(p=>p.id==el.querySelector('[data-id]')?.dataset.id),s=el.querySelector('small');if(!p||el.dataset.h)return;el.dataset.h=1;if(peranKini()&&peranKini()!='owner')s.firstChild.textContent='Jual '+rp(p.jual);if(p.oleh)s.append(', didata '+p.oleh);if(peranKini()=='kasir')el.querySelector('[data-id]').remove()});
+ if(peranKini()=='kasir')$('#add').parentElement.remove();new MutationObserver(hias).observe($('#l'),{childList:true});hias()};
+IZIN.kasir.push('produk');
+const promoL=promo;promo=e=>{promoL(e);const kotak=[...view.querySelectorAll('input[type=checkbox]')].map(c=>c.closest('label'));if(!kotak.length)return;
+ const wadah=document.createElement('div');kotak[0].before(wadah);const grup={};kotak.forEach(l=>{const nama=l.querySelector('b')?.textContent,pr=data.produk.find(p=>p.id==l.querySelector('input').value)||data.produk.find(p=>p.nama==nama);(grup[pr?.kat||'Tanpa kategori']||=[]).push(l)});
+ wadah.innerHTML='<input id="cp" placeholder="Cari barang atau kategori">';for(const [k,a] of Object.entries(grup)){const g=document.createElement('details');g.className='kartu';g.innerHTML=`<summary>${ikonKat(k)||svg('kotak')} <b>${esc(k)}</b> (${a.length})</summary>`;g.append(...a);wadah.append(g)}
+ $('#cp').oninput=e=>{const q=e.target.value.toLowerCase();wadah.querySelectorAll('details').forEach(g=>{const k=g.querySelector('b').textContent.toLowerCase().includes(q);let n=0;g.querySelectorAll('label').forEach(l=>{const c=k||l.textContent.toLowerCase().includes(q);n+=c;l.classList.toggle('sembunyi',!c)});g.classList.toggle('sembunyi',!n);g.open=!!q})}};
+
+// Reservasi: daftar saja, formulir lewat tombol +
+const reservasiL=reservasi;reservasi=(edit,hari,buat)=>{reservasiL(edit,hari);const form=$('#rv').closest('.kartu');
+ if(edit||buat){[...view.children].forEach(el=>{if(el!=form&&el.tagName!='H2')el.classList.add('sembunyi')});form.querySelector('.row').insertAdjacentHTML('beforeend','<button class="alt" id="rk">Kembali</button>');$('#rk').onclick=()=>reservasi()}
+ else{form.classList.add('sembunyi');const b=document.createElement('button');b.className='fab';b.textContent='+';b.setAttribute('aria-label','Buat reservasi');b.onclick=()=>reservasi(null,'',true);view.append(b)}};
+
+// Kasir: ubin ikon, tutup kamera saat perlu, alat scan USB/Bluetooth
+let adaAlat=false,ketik='',waktuKetik=0;
+const kasirL=kasir;kasir=()=>{kasirL();const sc=$('#sc'),st=$('#st'),last=$('#last');sc.parentElement.className='ubin';view.querySelector('h2').className='judul';
+ last.innerHTML=ubin('struk','Struk terakhir');sc.innerHTML=ubin('kamera','Scan');st.innerHTML=ubin('x','Tutup kamera');last.className=sc.className=st.className='';st.classList.add('sembunyi');
+ const buka=sc.onclick;sc.onclick=()=>{if(adaAlat){$('#q').focus();return say('Alat scan terdeteksi. Silakan scan barang.')}buka();if(scanner)st.classList.remove('sembunyi')};st.onclick=()=>{stopScan();st.classList.add('sembunyi')}};
+addEventListener('keydown',e=>{if(tab!='kasir'||$('#pilihan'))return;const n=Date.now();if(n-waktuKetik>60)ketik='';waktuKetik=n;if(e.key.length==1)ketik+=e.key;else if(e.key=='Enter'&&ketik.length>3){const p=data.produk.find(x=>x.kode==ketik);adaAlat=true;e.preventDefault();if(p){if((cart[p.id]||0)<p.stok){cart[p.id]=(cart[p.id]||0)+1;kasir();say(p.nama+' masuk keranjang.')}else say('Stok tidak cukup.')}else say('Kode '+ketik+' belum terdaftar.');ketik=''}},true);
+
+// Denah: bisa digeser dan di-zoom; edit hanya pemilik/admin
+const BENTUK={persegi:['Persegi',13,13],panjang:['Persegi panjang',22,11],lingkaran:['Lingkaran',13,13]};
+let ubahDenah=false,mejaEdit='',zoom=1.6,geserD=[0,0];
+denah=()=>{const meja=(data.meja||[]).slice().sort((a,b)=>a.no-b.no),kp=data.denahKasir||{x:1,y:1},dp=meja.find(m=>m.id==mejaEdit),lama=$('.kanvas');if(lama)geserD=[lama.scrollLeft,lama.scrollTop];
+ const gaya=(x,y,w,h)=>`left:${Math.min(x,100-w)}%;top:${Math.min(y,100-h)}%;width:${w}%;height:${h}%`;
+ view.innerHTML=`<h2>Denah meja</h2><div class="kartu"><div class="row"><button id="ed">${svg('pensil')} ${ubahDenah?'Selesai edit':'Edit'}</button>${ubahDenah?'<button class="alt" id="tm">+ Tambah meja</button>':''}<button class="alt" data-z="-1">−</button><button class="alt" data-z="0">Netral</button><button class="alt" data-z="1">+</button></div>
+ ${ubahDenah&&dp?`<div class="row">${Object.entries(BENTUK).map(([k,v])=>`<button class="${(dp.bentuk||'persegi')==k?'':'alt'}" data-b="${k}">${v[0]}</button>`).join('')}<button class="del" id="hm">Hapus Meja ${esc(dp.no)}</button></div>`:''}
+ <div class="kanvas"><div class="lantai${ubahDenah?' atur':''}" style="width:${zoom*100}%"><button class="meja kasirnya" data-kasir style="${gaya(kp.x,kp.y,22,8)}"><b>Kasir</b></button>${meja.map((m,i)=>{const u=BENTUK[m.bentuk]||BENTUK.persegi,[l,w]=status(m);return `<button class="meja ${m.bentuk||''}${ubahDenah&&m.id==mejaEdit?' pilihan':''}" data-m="${esc(m.id)}" style="${gaya(m.x??1+(i%4)*15,m.y??12+Math.floor(i/4)*16,u[1],u[2])};background:${w}"><b>Meja ${esc(m.no)}</b><small>${l}</small></button>`}).join('')}</div></div></div>`;
+ const kv=$('.kanvas');kv.scrollLeft=geserD[0];kv.scrollTop=geserD[1];
+ $('#ed').onclick=async()=>{if(!ubahDenah&&!await kelola())return say('Hanya pemilik dan admin yang bisa mengubah denah.');ubahDenah=!ubahDenah;mejaEdit='';denah()};
+ if($('#tm'))$('#tm').onclick=()=>formMeja();
+ view.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=+b.dataset.z;zoom=z?Math.max(1,Math.min(3.2,zoom+z*.3)):1.6;if(!z){kv.scrollTo(0,0)}denah()});
+ view.querySelectorAll('[data-b]').forEach(b=>b.onclick=async()=>{dp.bentuk=b.dataset.b;await save();denah()});
+ if($('#hm'))$('#hm').onclick=async e=>{if(kunjungan(dp.id))return say('Meja sedang dipakai.');if(!e.target.dataset.ya){e.target.dataset.ya=1;return e.target.textContent='Ketuk lagi untuk hapus'}data.meja=data.meja.filter(x=>x!=dp);await save();denah()};
+ const lantai=$('.lantai');lantai.querySelectorAll('.meja').forEach(el=>{const m=meja.find(x=>x.id==el.dataset.m);if(!ubahDenah){el.onclick=()=>m?detailMeja(m.id):show('kasir');return}
+  let a;el.onpointerdown=e=>{a=[e.clientX,e.clientY,el.offsetLeft,el.offsetTop,false];el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];a[4]||=Math.hypot(dx,dy)>6;if(!a[4])return;el.style.left=Math.max(0,Math.min(a[2]+dx,lantai.clientWidth-el.offsetWidth))/lantai.clientWidth*100+'%';el.style.top=Math.max(0,Math.min(a[3]+dy,lantai.clientHeight-el.offsetHeight))/lantai.clientHeight*100+'%'};
+  el.onpointercancel=()=>a=null;el.onpointerup=async()=>{if(!a)return;if(a[4]){const p={x:parseFloat(el.style.left),y:parseFloat(el.style.top)};if(m)Object.assign(m,p);else data.denahKasir=p;await save()}a=null;if(m)mejaEdit=m.id;denah()}})};
+
+// Warna ikon bisa diatur di Tampilan
+const pakaiT3=pakaiTema;pakaiTema=()=>{pakaiT3();const w=tema.ikon||tema.aks,s=document.documentElement.style;s.setProperty('--ikon',w);s.setProperty('--onikon',teks(w))};gelap.onchange=pakaiTema;pakaiTema();
+const tampilanL=tampilan;tampilan=()=>{tampilanL();$('#aks').insertAdjacentHTML('afterend',`<label for="wi">Warna ikon menu</label><input type="color" id="wi" value="${tema.ikon||tema.aks}">`);$('#wi').oninput=e=>{tema.ikon=e.target.value;pakaiTema()}};
+const mulaiU=mulai;mulai=async()=>{await mulaiU();pakaiUang();if(tab=='beranda')beranda()};
+addEventListener('load',()=>setTimeout(pakaiUang,800));
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+:root[data-mode]{--line:color-mix(in srgb,var(--ink) 28%,transparent)}
+#tutup{display:none!important}
+.ubin .ik,.ubin [aria-pressed] .ik{background:var(--ikon);color:var(--onikon)}
+#view>h2.judul,#view>h2:first-child{font-size:24px}
+#view>h2:has(+.item){font-size:30px}#view>h2+.item img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:14px}#view>h2+.item b{font-size:22px}
+button.lunas{background:#15803d!important;color:#fff}button.belum{background:#b91c1c!important;color:#fff}button.lunas:disabled,button.belum:disabled{opacity:.3}
+#pilihan>div>button,#hu>button{display:block;width:100%;margin-top:10px}
+.dua>button{flex:1}.tanya{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ikon);color:var(--onikon)}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;font-size:30px;padding:0;z-index:4}
+.ik-kat{width:22px;height:22px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:6px}
+#view>.kartu>.row>b{width:100%;font-size:18px;border-left:4px solid var(--ikon);padding-left:10px}
+.ph>div{display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px}.ph .ik{display:none}
+#sv,#st3{flex:1}
+.kanvas{overflow:auto;height:62vh;margin-top:12px;border:1px solid var(--line);border-radius:16px}
+.kanvas .lantai{max-width:none;margin:0;aspect-ratio:1;border:0;border-radius:0;background:repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,var(--line) 31px 32px),var(--card)!important}
+</style>`);

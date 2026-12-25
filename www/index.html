@@ -92,7 +92,7 @@ function form(p){say('');let foto=p?[...p.foto]:[];const f=(id,l,v,ex='')=>`<lab
  $('#sv').onclick=async()=>{const nama=$('#n').value.trim(),kode=$('#k').value.trim(),v=['b','j','s'].map(i=>$('#'+i).value);
   if(!nama||v.some(x=>x===''||!(x>=0)))return say('Isi nama, harga beli, harga jual, dan stok.');
   if(kode&&data.produk.some(x=>x.kode==kode&&x.id!=p?.id))return say('Barcode itu sudah dipakai produk lain.');
-  const o={id:p?.id||Date.now().toString(36),nama,kode,beli:+v[0],jual:+v[1],stok:+v[2],foto,fotoKode:fk,kat:$('#kt').value.trim()},old=data.produk;
+  const o={id:p?.id||Date.now().toString(36),nama,kode,beli:+v[0],oleh:adaStaf()?data.kasirAktif:'Pemilik',jual:+v[1],stok:+v[2],foto,fotoKode:fk,kat:$('#kt').value.trim()},old=data.produk;
   data.produk=p?old.map(x=>x.id==p.id?o:x):[...old,o];try{await save();show('produk')}catch{data.produk=old}};
  if(p)$('#rm').onclick=async e=>{if(!e.target.dataset.ya&&(e.target.dataset.ya=1))return e.target.textContent='Ketuk lagi untuk hapus';data.produk=data.produk.filter(x=>x.id!=p.id);await save();show('produk')}}
 let cart={},scanner,last='',lastAt=0;
@@ -117,8 +117,9 @@ function kasir(){view.innerHTML=`<h2>Kasir</h2><label for="ks">Nama kasir (ganti
  view.querySelectorAll('[name=m]').forEach(i=>i.onchange=qz);$('#st').onclick=stopScan;
  $('#sc').onclick=()=>{if(scanner)return;if(!window.Html5Qrcode)return say('Pembaca barcode belum termuat. Sambungkan internet lalu muat ulang.');const h=new Html5Qrcode('cam'),p=h.start({facingMode:'environment'},{fps:10},kode=>{const now=Date.now(),sama=kode==last&&now-lastAt<1500;last=kode;lastAt=now;if(sama)return;const x=data.produk.find(p=>p.kode==kode);x?add(x):say('Kode '+kode+' belum terdaftar.')});scanner={h,p};p.catch(()=>{scanner=null;say('Kamera tidak bisa dibuka. Izinkan akses kamera dan buka lewat alamat https.')})};
  $('#pay').onclick=async()=>{const tot=total(),qr=metode()=='qris',b=qr?tot:+$('#bayar').value,items=Object.entries(cart).map(([id,n])=>{const p=data.produk.find(p=>p.id==id);const q=hargaPromo(p);return{id,nama:p.nama,jual:q.h,asal:p.jual,promo:q.promo,pot:q.pot,beli:p.beli,n}});
-  if(!data.kasirAktif)return say('Isi nama kasir dulu.');if(!bolehJual())return;if(!items.length)return say('Keranjang masih kosong.');if(b<tot)return say('Uang pembeli kurang.');if(qr&&!$('#cek')?.checked)return say('Cek uang masuk dulu, lalu centang konfirmasinya.');if(items.some(i=>data.produk.find(p=>p.id==i.id).stok<i.n))return say('Stok tidak cukup.');
-  const old=JSON.stringify(data);items.forEach(i=>data.produk.find(p=>p.id==i.id).stok-=i.n);(data.trx||=[]).push({waktu:Date.now(),items,total:tot,tunai:b,kembali:b-tot,metode:qr?'QRIS':'Tunai',kasir:data.kasirAktif,...taut(),pesanan:$('#jp').value=='Lainnya'?$('#jl').value.trim():$('#jp').value});
+  if(!data.kasirAktif)return say('Isi nama kasir dulu.');if(!bolehJual())return;if(!items.length)return say('Keranjang masih kosong.');if(qr&&!$('#cek')?.checked)return say('Cek uang masuk dulu, lalu centang konfirmasinya.');if(items.some(i=>data.produk.find(p=>p.id==i.id).stok<i.n))return say('Stok tidak cukup.');
+  const st=await statusBayar(tot,qr?tot:b);if(!st)return;
+  const old=JSON.stringify(data);items.forEach(i=>data.produk.find(p=>p.id==i.id).stok-=i.n);(data.trx||=[]).push({waktu:Date.now(),items,total:tot,...st,metode:qr?'QRIS':'Tunai',kasir:data.kasirAktif,...taut(),pesanan:$('#jp').value=='Lainnya'?$('#jl').value.trim():$('#jp').value});
   try{await save()}catch{data=JSON.parse(old);return}
   cart={};stopScan();say('');done(data.trx.at(-1))};{const proses=$('#pay').onclick;let sibuk=false;$('#pay').onclick=async()=>{if(sibuk)return;sibuk=true;try{await proses()}finally{sibuk=false}}}
  draw()}
@@ -133,7 +134,7 @@ async function done(t){view.innerHTML='<h2>Struk</h2><div id="st2"></div><div cl
  const n=v=>v.toLocaleString(BRAND.locale),asal=t.items.reduce((a,i)=>a+(i.asal??i.jual)*i.n,0),hemat=asal-t.total,T=v=>[v,'',1];
  printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],...(data.toko.alamat||'').split('\n').filter(Boolean).map(T),['-'],...(t.antri?[['ANTRIAN '+t.antri,'',1,2]]:[]),...(t.pelanggan?[['Pelanggan: '+t.pelanggan]]:[]),['No. '+noTrx(t,data.trx.indexOf(t))],[new Date(t.waktu).toLocaleString(BRAND.locale)],...(t.kasir?[['Kasir: '+t.kasir]]:[]),...(t.pesanan?[['Pesanan: '+t.pesanan]]:[]),['-'],
  ...t.items.flatMap(i=>{const h=i.asal??i.jual;return[[i.nama],['   '+i.n+' x '+n(h),n(h*i.n)],...(h>i.jual?[['   Diskon '+(i.pot||Math.round((h-i.jual)/h*100)+'%'),'-'+n((h-i.jual)*i.n)]]:[])]}),['-'],
- ...(hemat?[['Subtotal',n(asal)],['Total diskon','-'+n(hemat)]]:[]),['TOTAL',rp(t.total),0,2],...(t.metode=='QRIS'?[['Bayar','QRIS']]:[['Tunai',n(t.tunai)],['Kembali',n(t.kembali)]]),['-'],...(hemat?[T('Anda hemat '+rp(hemat))]:[]),T('Terima kasih sudah berbelanja'),T('Sampai jumpa kembali')],logo),box)}
+ ...(hemat?[['Subtotal',n(asal)],['Total diskon','-'+n(hemat)]]:[]),['TOTAL',rp(t.total),0,2],...(t.metode=='QRIS'?[['Bayar','QRIS']]:[['Tunai',n(t.tunai)],['Kembali',n(t.kembali)]]),...(t.hutang?[['BELUM LUNAS','',1,2],['Sisa hutang',rp(t.utang)],['Nama: '+t.hutang.nama],['HP: '+t.hutang.hp],['Alamat: '+t.hutang.alamat]]:[]),['-'],...(hemat?[T('Anda hemat '+rp(hemat))]:[]),T('Terima kasih sudah berbelanja'),T('Sampai jumpa kembali')],logo),box)}
 function escpos(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,out=[27,64];for(let y0=0;y0<h;y0+=128){const n=Math.min(128,h-y0);out.push(29,118,48,0,w/8,0,n,0);for(let y=y0;y<y0+n;y++)for(let bx=0;bx<w/8;bx++){let v=0;for(let i=0;i<8;i++){const o=(y*w+bx*8+i)*4;if(d[o]*.3+d[o+1]*.59+d[o+2]*.11<165)v|=128>>i}out.push(v)}}out.push(10,10,10);return new Uint8Array(out)}
 const UUID=['000018f0-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','49535343-fe7d-4ae5-8fa9-9fafd205e455','e7810a71-73ae-499d-8c15-faa9aef0c3f2'];
 let dev,chr,port,sibuk=false;
@@ -203,6 +204,7 @@ navigator.storage?.persist?.();
 <script src="ui.js"></script>
 <script src="v2.js"></script>
 <script src="ux.js"></script>
+<script src="fase3.js"></script>
 <script src="kembali.js"></script><script src="native.js"></script>
 <script src="versi.js"></script>
 <script src="update.js"></script>
