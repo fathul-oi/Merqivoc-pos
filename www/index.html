@@ -131,7 +131,7 @@ function kertas(rows,img){const c=document.createElement('canvas'),x=c.getContex
 function label(nama,harga,kode){const d=document.createElement('div');new QRCode(d,{text:kode,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});return kertas([[nama,'',1],[harga?rp(harga):'','',1,1],[kode,'',1]],d.querySelector('canvas'))}
 async function done(t){view.innerHTML='<h2>Struk</h2><div id="st2"></div><div class="row"><button id="new">Transaksi baru</button></div>';$('#new').onclick=kasir;const box=$('#st2');let logo;if(data.toko.logo){logo=new Image();logo.src=data.toko.logo;try{await logo.decode()}catch{logo=null}}
  const n=v=>v.toLocaleString(BRAND.locale),asal=t.items.reduce((a,i)=>a+(i.asal??i.jual)*i.n,0),hemat=asal-t.total,T=v=>[v,'',1];
- printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],...(data.toko.alamat||'').split('\n').filter(Boolean).map(T),['-'],['No. '+noTrx(t,data.trx.indexOf(t))],[new Date(t.waktu).toLocaleString(BRAND.locale)],...(t.kasir?[['Kasir: '+t.kasir]]:[]),...(t.pesanan?[['Pesanan: '+t.pesanan]]:[]),['-'],
+ printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],...(data.toko.alamat||'').split('\n').filter(Boolean).map(T),['-'],...(t.antri?[['ANTRIAN '+t.antri,'',1,2]]:[]),...(t.pelanggan?[['Pelanggan: '+t.pelanggan]]:[]),['No. '+noTrx(t,data.trx.indexOf(t))],[new Date(t.waktu).toLocaleString(BRAND.locale)],...(t.kasir?[['Kasir: '+t.kasir]]:[]),...(t.pesanan?[['Pesanan: '+t.pesanan]]:[]),['-'],
  ...t.items.flatMap(i=>{const h=i.asal??i.jual;return[[i.nama],['   '+i.n+' x '+n(h),n(h*i.n)],...(h>i.jual?[['   Diskon '+(i.pot||Math.round((h-i.jual)/h*100)+'%'),'-'+n((h-i.jual)*i.n)]]:[])]}),['-'],
  ...(hemat?[['Subtotal',n(asal)],['Total diskon','-'+n(hemat)]]:[]),['TOTAL',rp(t.total),0,2],...(t.metode=='QRIS'?[['Bayar','QRIS']]:[['Tunai',n(t.tunai)],['Kembali',n(t.kembali)]]),['-'],...(hemat?[T('Anda hemat '+rp(hemat))]:[]),T('Terima kasih sudah berbelanja'),T('Sampai jumpa kembali')],logo),box)}
 function escpos(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,out=[27,64];for(let y0=0;y0<h;y0+=128){const n=Math.min(128,h-y0);out.push(29,118,48,0,w/8,0,n,0);for(let y=y0;y<y0+n;y++)for(let bx=0;bx<w/8;bx++){let v=0;for(let i=0;i<8;i++){const o=(y*w+bx*8+i)*4;if(d[o]*.3+d[o+1]*.59+d[o+2]*.11<165)v|=128>>i}out.push(v)}}out.push(10,10,10);return new Uint8Array(out)}
@@ -157,7 +157,7 @@ let tambah=false;
 const kats=()=>[...new Set(data.produk.map(p=>p.kat).filter(Boolean))];
 function chips(pakai){const box=$('#ch'),draw=a=>{box.innerHTML=['',...kats()].map(k=>`<button class="${k==a?'':'alt'}" data-k="${esc(k)}">${esc(k||'Semua')}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{draw(b.dataset.k);pakai(b.dataset.k)})};if(kats().length)draw('')}
 const noTrx=(t,i)=>t.no||'MQV-'+new Date(t.waktu).toLocaleDateString('sv').replace(/-/g,'')+'-'+String(i+1).padStart(4,'0');
-const baris=(t,i)=>`<div class="item"><div><b>${noTrx(t,i)}</b><br><small>${new Date(t.waktu).toLocaleString(BRAND.locale)}, ${t.metode||'Tunai'}</small></div><b>${rp(t.total)}</b><button class="alt" data-i="${i}">Detail</button></div>`;
+const baris=(t,i)=>`<div class="item"><div><b>${noTrx(t,i)}</b><br><small>${new Date(t.waktu).toLocaleString(BRAND.locale)}, ${t.metode||'Tunai'}${t.antri?', #'+t.antri:''}${t.pelanggan?' '+esc(t.pelanggan):''}</small></div><b>${rp(t.total)}</b><button class="alt" data-i="${i}">Detail</button></div>`;
 function ikat(){view.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>detail(+b.dataset.i))}
 function beranda(){const all=data.trx||[],hari=d=>new Date(d).toDateString(),kini=all.filter(t=>hari(t.waktu)==hari(Date.now())),j=new Date().getHours(),
  h=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{l:d.toLocaleDateString(BRAND.locale,{weekday:'short'}),v:all.filter(t=>hari(t.waktu)==d.toDateString()).reduce((a,t)=>a+t.total,0)}}),max=Math.max(...h.map(x=>x.v)),tipis=data.produk.filter(p=>p.stok<=5);
@@ -201,6 +201,7 @@ navigator.storage?.persist?.();
 <script src="shift.js"></script>
 <script src="meja.js"></script>
 <script src="ui.js"></script>
+<script src="v2.js"></script>
 <script src="kembali.js"></script><script src="native.js"></script>
 <script src="versi.js"></script>
 <script src="update.js"></script>

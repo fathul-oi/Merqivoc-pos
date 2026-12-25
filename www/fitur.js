@@ -38,9 +38,10 @@ function periksaCadangan(d){
  const wajib=c=>{if(!c)throw Error('cadangan')},teks=v=>v===undefined||typeof v=='string',angka=v=>Number.isFinite(v),mungkin=v=>v===undefined||angka(v),id=v=>typeof v=='string'&&/^[\w-]{1,40}$/.test(v),hari=v=>/^\d{4}-\d\d-\d\d$/.test(v),gambar=v=>!v||(typeof v=='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v)),daftar=v=>{wajib(v===undefined||Array.isArray(v));return v||[]};
  wajib(gambar(d.toko.logo)&&teks(d.toko.nama)&&teks(d.toko.alamat)&&teks(d.toko.qris)&&mungkin(d.kunci)&&teks(d.kasirAktif));
  for(const p of d.produk)wajib(id(p.id)&&teks(p.nama)&&teks(p.kode)&&teks(p.kat)&&gambar(p.fotoKode)&&p.foto.every(gambar));
- for(const t of daftar(d.trx)){wajib((t.id===undefined||id(t.id))&&(t.no===undefined||/^(MQV|PSF)-\d{8}-\d+$/.test(t.no))&&angka(t.waktu)&&angka(t.total)&&angka(t.tunai)&&angka(t.kembali)&&[undefined,'Tunai','QRIS'].includes(t.metode)&&teks(t.kasir)&&teks(t.pesanan)&&Array.isArray(t.items));
+ for(const t of daftar(d.trx)){wajib((t.id===undefined||id(t.id))&&(t.no===undefined||/^(MQV|PSF)-\d{8}-\d+$/.test(t.no))&&angka(t.waktu)&&angka(t.total)&&angka(t.tunai)&&angka(t.kembali)&&[undefined,'Tunai','QRIS'].includes(t.metode)&&teks(t.kasir)&&teks(t.pelanggan)&&mungkin(t.antri)&&teks(t.pesanan)&&Array.isArray(t.items));
   for(const x of t.items)wajib(id(x.id)&&teks(x.nama)&&teks(x.promo)&&teks(x.pot)&&angka(x.n)&&angka(x.jual)&&mungkin(x.asal)&&mungkin(x.beli))}
  for(const x of daftar(d.diskon))wajib(id(x.id)&&teks(x.nama)&&['persen','rp'].includes(x.jenis)&&angka(x.nilai)&&hari(x.dari)&&hari(x.sampai)&&Array.isArray(x.produk)&&x.produk.every(id));
  for(const k of ['shift','meja','kunjungan','reservasi','stokLog'])wajib(daftar(d[k]).every(x=>x&&typeof x=='object'));
  wajib(daftar(d.staf).every(s=>id(s.id)&&typeof s.nama=='string'&&['admin','kasir'].includes(s.peran)&&gambar(s.foto)));
+ wajib([undefined,'','antrian'].includes(d.mode));
  wajib(daftar(d.karyawan).every(n=>typeof n=='string'))}

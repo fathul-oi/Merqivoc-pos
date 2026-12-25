@@ -1,5 +1,5 @@
 // Penyimpanan skema 2: tabel terpisah, hanya menulis yang berubah, semua dalam satu transaksi
-const TABEL=['meta','produk','foto','trx'],META=['toko','pin','pemulihan','gagal','kunci','kasirAktif','karyawan','diskon','staf','sesi','stokLog','shift','meja','kunjungan','reservasi','fitur'];
+const TABEL=['meta','produk','foto','trx'],META=['toko','pin','mode','pemulihan','gagal','kunci','kasirAktif','karyawan','diskon','staf','sesi','stokLog','shift','meja','kunjungan','reservasi','fitur'];
 let tercatat={meta:new Map,produk:new Map,foto:new Map,trx:new Map},tulisUlang=true;
 const sama=(a,b)=>a&&a.length===b.length&&a.every((v,i)=>v===b[i]);
 function beriId(){const ada=new Set;(data.trx||[]).forEach((t,i)=>{if(!t.id||ada.has(t.id))t.id=t.waktu.toString(36)+'-'+Math.random().toString(36).slice(2,8);ada.add(t.id);
