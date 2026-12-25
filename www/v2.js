@@ -55,8 +55,29 @@ Uang pas~Exact amount`.split('\n').map(x=>x.split('~'))));
 POLA.push([/^Antrian berikutnya: /,'Next queue number: '],[/^ANTRIAN /,'QUEUE '],[/^Pelanggan: /,'Customer: ']);
 function tur(){const L=BHS=='en'?[['Welcome','A short tour of the main features.'],['Menu ☰','Open every page from here.'],['Cashier','Pick products, take cash or QRIS, print the receipt.'],['Products & stock','Add items, prices, barcodes and incoming stock.'],['Employees','Add staff with a PIN so sales and stock are recorded by name.'],['Reports','See sales and profit.'],['Settings','Store profile, cashier mode, PIN, language and backup. Back up regularly.']]
  :[['Selamat datang','Kenali fitur utama secara singkat.'],['Menu ☰','Semua halaman dibuka dari sini.'],['Kasir','Pilih barang, terima tunai atau QRIS, lalu cetak struk.'],['Produk & stok','Tambah barang, harga, barcode, dan stok masuk.'],['Karyawan','Daftarkan karyawan dengan PIN agar penjualan dan stok tercatat atas namanya.'],['Laporan','Lihat penjualan dan keuntungan.'],['Pengaturan','Profil toko, model kasir, PIN, bahasa, dan cadangan. Cadangkan data secara rutin.']];
- let i=0;const d=document.createElement('div');d.id='baru';document.body.append(d);const selesai=()=>{d.remove();localStorage.setItem('merqivoc-tur','1')};
- const gambar=()=>{const en=BHS=='en';d.innerHTML=`<div class="stat"><small>${i+1}/${L.length}</small><h2>${L[i][0]}</h2><p>${L[i][1]}</p><div class="row"><button id="tl">${i<L.length-1?(en?'Next':'Lanjut'):(en?'Start':'Mulai')}</button><button class="alt" id="tx">${en?'Skip':'Lewati'}</button></div></div>`;$('#tl').onclick=()=>++i<L.length?gambar():selesai();$('#tx').onclick=selesai};gambar()}
+ // sasaran tiap langkah; null = tanpa penunjuk
+ const T=[null,'#burger','kasir','produk','karyawan','laporan','atur'];
+ const hp=()=>!matchMedia('(min-width:760px)').matches,elemen=t=>!t?null:t[0]=='#'?$(t):$(`nav [data-t="${t}"]`);
+ // lewati menu yang disembunyikan karena peran
+ const S=L.map((x,n)=>({x,t:T[n]})).filter(s=>!s.t||s.t[0]=='#'||elemen(s.t).style.display!='none');
+ let i=0,jeda;const d=document.createElement('div');d.id='baru';d.className='tur';document.body.append(d);
+ const taruh=()=>{const s=S[i],el=elemen(s.t),sorot=d.querySelector('.sorot'),k=d.querySelector('.balon');if(!sorot)return;
+  const r=el&&el.getClientRects().length?el.getBoundingClientRect():null,W=innerWidth,H=innerHeight,w=k.offsetWidth,h=k.offsetHeight,batas=(v,max)=>Math.max(12,Math.min(v,max-12));
+  k.dataset.arah='';
+  if(!r){Object.assign(sorot.style,{left:W/2+'px',top:H/2+'px',width:'0px',height:'0px',borderWidth:'0'});Object.assign(k.style,{left:(W-w)/2+'px',top:(H-h)/2+'px'});return}
+  Object.assign(sorot.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px',borderWidth:''});
+  let x,y,arah;
+  if(r.right+w+28<W&&r.width<W/2&&!hp()){arah='kiri';x=r.right+18;y=batas(r.top+r.height/2-h/2,H-h)}
+  else{arah=r.bottom+h+30<H?'atas':'bawah';x=batas(r.left+r.width/2-w/2,W-w);y=arah=='atas'?r.bottom+18:r.top-h-18}
+  k.dataset.arah=arah;Object.assign(k.style,{left:x+'px',top:y+'px'});
+  k.style.setProperty('--px',Math.max(18,Math.min(r.left+r.width/2-x,w-18))+'px');k.style.setProperty('--py',Math.max(18,Math.min(r.top+r.height/2-y,h-18))+'px')};
+ const selesai=()=>{clearTimeout(jeda);removeEventListener('resize',taruh);d.remove();aturMenu(false);localStorage.setItem('merqivoc-tur','1')};
+ const gambar=()=>{const en=BHS=='en',s=S[i];
+  d.innerHTML=`<div class="sorot"></div><div class="balon" role="dialog" aria-label="${s.x[0]}"><small>${i+1}/${S.length}</small><h2>${s.x[0]}</h2><p>${s.x[1]}</p><div class="row"><button id="tl">${i<S.length-1?(en?'Next':'Lanjut'):(en?'Start':'Mulai')}</button><button class="alt" id="tx">${en?'Skip':'Lewati'}</button></div></div>`;
+  $('#tl').onclick=()=>++i<S.length?gambar():selesai();$('#tx').onclick=selesai;
+  const laci=!!s.t&&s.t[0]!='#'&&hp();aturMenu(laci);elemen(s.t)?.scrollIntoView({block:'nearest'});
+  taruh();clearTimeout(jeda);jeda=setTimeout(taruh,280)};
+ addEventListener('resize',taruh);gambar()}
 document.head.insertAdjacentHTML('beforeend','<style>#balik{display:none!important}button{overflow-wrap:normal}.cepat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.cepat button{padding:8px 4px}.item.staf{flex-wrap:wrap}.item.staf>div{flex-basis:100%}.item.staf button{flex:1;white-space:nowrap;padding:8px}</style>');
 // Dipanggil terakhir; tur hanya muncul sekali setelah bahasa dipilih
 muat().then(()=>{if(db&&BHS&&!localStorage.getItem('merqivoc-tur'))tur()});
