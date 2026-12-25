@@ -20,14 +20,18 @@ ikon.putalpha(topeng)
 for f in glob.glob(app + '/res/mipmap-*/ic_launcher*.png'):
     ikon.resize(Image.open(f).size).save(f)
 shutil.rmtree(app + '/res/mipmap-anydpi-v26', ignore_errors=True)
-logo = Image.open('www/logo.png').convert('RGB')
+# Splash Android: warna sama dengan ikon, logo agak di atas tengah
 for f in glob.glob(app + '/res/drawable*/splash.png'):
     w, h = Image.open(f).size
-    kanvas = Image.new('RGB', (w, h), '#F3ECE2')
-    lw = int(min(w, h) * .8)
-    l = logo.resize((lw, int(lw * logo.height / logo.width)))
-    kanvas.paste(l, ((w - l.width) // 2, (h - l.height) // 2))
+    kanvas = Image.new('RGB', (w, h), '#6A2931')
+    sisi = int(min(w, h) * .5)
+    l = ikon.resize((sisi, sisi))
+    kanvas.paste(l, ((w - sisi) // 2, int(h * .4) - sisi // 2), l)
     kanvas.save(f)
+gaya = app + '/res/values/styles.xml'
+x = open(gaya).read()
+x = x.replace('<item name="android:background">@drawable/splash</item>', '<item name="android:background">@drawable/splash</item>\n        <item name="windowSplashScreenBackground">#6A2931</item>')
+open(gaya, 'w').write(x)
 open(app + '/res/values/colors.xml', 'w').write('''<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#6A2931</color>
