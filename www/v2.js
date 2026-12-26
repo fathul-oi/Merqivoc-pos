@@ -56,7 +56,7 @@ POLA.push([/^Antrian berikutnya: /,'Next queue number: '],[/^ANTRIAN /,'QUEUE ']
 function tur(){const L=BHS=='en'?[['Welcome','A short tour of the main features.'],['Menu ☰','Open every page from here.'],['Cashier','Pick products, take cash or QRIS, print the receipt.'],['Products & stock','Add items, prices, barcodes and incoming stock.'],['Employees','Add staff with a PIN so sales and stock are recorded by name.'],['Reports','See sales and profit.'],['Settings','Store profile, cashier mode, PIN, language and backup. Back up regularly.']]
  :[['Selamat datang','Kenali fitur utama secara singkat.'],['Menu ☰','Semua halaman dibuka dari sini.'],['Kasir','Pilih barang, terima tunai atau QRIS, lalu cetak struk.'],['Produk & stok','Tambah barang, harga, barcode, dan stok masuk.'],['Karyawan','Daftarkan karyawan dengan PIN agar penjualan dan stok tercatat atas namanya.'],['Laporan','Lihat penjualan dan keuntungan.'],['Pengaturan','Profil toko, model kasir, PIN, bahasa, dan cadangan. Cadangkan data secara rutin.']];
  // sasaran tiap langkah; null = tanpa penunjuk
- const T=[null,'#burger','kasir','produk','karyawan','laporan','atur'];
+ const T=[null,matchMedia('(min-width:760px)').matches?null:'#lainnya','kasir','produk','karyawan','laporan','atur'];
  const hp=()=>!matchMedia('(min-width:760px)').matches,elemen=t=>!t?null:t[0]=='#'?$(t):$(`nav [data-t="${t}"]`);
  // lewati menu yang disembunyikan karena peran
  const S=L.map((x,n)=>({x,t:T[n]})).filter(s=>!s.t||s.t[0]=='#'||elemen(s.t).style.display!='none');
