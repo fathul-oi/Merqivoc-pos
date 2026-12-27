@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "pair": {
+      "$kode": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || data.child('uid').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['uid','pub','exp']) && newData.child('exp').val() <= now + 600000",
+        "bos": {
+          ".write": "auth != null && !data.exists() && data.parent().child('exp').val() > now && newData.child('uid').val() === auth.uid"
+        }
+      }
+    },
+    "toko": {
+      "$id": {
+        ".read": "auth != null && (auth.uid === $id || data.child('bos').val() === auth.uid)",
+        ".write": "auth != null && auth.uid === $id",
+        "bos": { ".write": "auth != null && data.val() === auth.uid && !newData.exists()" },
+        "minta": { ".write": "auth != null && data.parent().child('bos').val() === auth.uid" },
+        "data": { ".write": "auth != null && data.parent().child('bos').val() === auth.uid && !newData.exists()" }
+      }
+    }
+  }
+}

@@ -1,89 +1,135 @@
-# Merqivoc Cashier
+<p align="center"><img src="www/logo.png" alt="Merqivoc" width="360"></p>
 
-## Introduction
-Merqivoc Cashier is an offline-first point of sale (POS) app for Android, made for small shops, cafes and food stalls.
+<h3 align="center">Aplikasi kasir Android untuk toko, kafe, dan warung</h3>
+<p align="center"><i>Smart Business, Made Easy.</i></p>
 
-## Overview
-It handles sales, products, stock and reports on a single device, with no account or server.
+Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline**: penjualan, stok, dan laporan berjalan di perangkat tanpa akun dan tanpa internet. Internet hanya dipakai untuk memeriksa pembaruan dan pemantauan jarak jauh (opsional).
 
-## Features
-- Cashier with cash and QRIS payments (QRIS payments are verified manually)
-- Products, categories, photos, stock, barcode scanning and QR labels
-- Receipts, Bluetooth printing, discounts
-- Transaction history, sales and gross profit reports
-- Staff roles and shifts, optional tables and reservations
-- English and Indonesian interface, optional app PIN
-- File backup and restore
+## Tampilan
 
-## Screenshots
-| Dashboard | Cashier | Settings |
-|---|---|---|
-| ![Dashboard](docs/dashboard.png) | ![Cashier](docs/cashier.png) | ![Settings](docs/settings.png) |
+| Beranda | Mode gelap | Kasir | Antrian |
+|---|---|---|---|
+| ![Beranda](docs/screenshots/beranda.png) | ![Mode gelap](docs/screenshots/beranda-gelap.png) | ![Kasir](docs/screenshots/kasir.png) | ![Antrian](docs/screenshots/antrian.png) |
 
-## Technology Stack
-HTML, CSS and vanilla JavaScript, Capacitor 8, Java (Android plugin), IndexedDB, html5-qrcode, qrcode.js, jsQR.
+| Layar antrian | Denah meja | Panduan | Pengaturan |
+|---|---|---|---|
+| ![Layar antrian](docs/screenshots/layar-antrian.png) | ![Denah meja](docs/screenshots/meja.png) | ![Panduan](docs/screenshots/panduan.png) | ![Pengaturan](docs/screenshots/pengaturan.png) |
 
-## Architecture
-The web app in `www/` runs inside a Capacitor WebView. Modules are loaded as plain scripts, and later modules extend earlier functions, so script order matters. `native/` provides Bluetooth printing and file saving.
+> Screenshot diambil di browser dengan data contoh. Tampilan di perangkat Android bisa sedikit berbeda.
 
-## Database and Local Storage
-Business data lives in the IndexedDB database `kasir` (stores: `meta`, `produk`, `foto`, `trx`). Theme, language and printer preferences use localStorage.
+## Fitur
 
-## Offline Capabilities
-Selling and reporting work without a connection. The network is only used to check GitHub for updates.
+### Penjualan
+- Pembayaran tunai dan QRIS (pembayaran QRIS dicek manual oleh kasir)
+- Kasbon (belum lunas) dengan data pelanggan, dan pelunasan dari Riwayat
+- Diskon dan promo per barang
+- Struk, cetak ke printer Bluetooth thermal, atau unduh sebagai gambar
+- Scan barcode/QR dengan kamera atau alat scan USB/Bluetooth
 
-## Requirements
-Node.js 22, JDK 21, Android SDK, Python 3 with Pillow.
+### Antrian
+- Nomor otomatis 001, 002, dan seterusnya, dengan jam reset yang bisa diatur
+- Tiket antrian, panel enam status, dan layar panggilan dengan suara
 
-## Development Setup
+### Produk dan stok
+- Foto produk, kategori berikon, label QR, stok masuk, dan peringatan stok menipis
+- Harga beli hanya terlihat oleh pemilik
+
+### Laporan
+- Penjualan, keuntungan kotor, produk terlaris, dan metode pembayaran
+
+### Tim dan tempat
+- Peran pemilik, admin, dan kasir dengan PIN, shift, serta kinerja karyawan
+- Denah meja (persegi, persegi panjang, lingkaran) dan reservasi, bisa dimatikan
+
+### Pemantauan jarak jauh (opsional)
+- Pantau penjualan, stok, kasbon, dan shift dari HP pemilik
+- Pairing dengan kode yang berlaku 5 menit; data dikirim terenkripsi
+
+### Lainnya
+- Mode terang dan gelap, Bahasa Indonesia dan English (sebagian teks baru belum diterjemahkan)
+- Logo toko dengan hapus latar, pilihan mata uang (tanpa konversi nilai)
+- Panduan pengguna dengan pencarian, riwayat pembaruan, backup dan restore
+
+## Palet warna
+
+`#0A0F14` · `#0F3D3E` · `#2E6F73` · `#7FB3B8` · `#EADCC8` · `#C6601F`
+
+## Teknologi
+
+HTML, CSS, JavaScript vanilla, Capacitor 8, plugin Android (Java), IndexedDB, html5-qrcode, qrcode.js, jsQR, Firebase Authentication dan Realtime Database (hanya untuk pemantauan).
+
+## Menjalankan untuk pengembangan
+
+Butuh Node.js 22. Build Android juga butuh JDK 21, Android SDK, dan Python 3 dengan Pillow.
+
 ```bash
 npm install
+python3 -m http.server -d www 8000   # buka http://localhost:8000
 ```
 
-## Running
-```bash
-python3 -m http.server -d www 8000
-```
-Then open http://localhost:8000.
+## Build APK
 
-## Android Build
+Lewat GitHub Actions (disarankan):
+
+1. Isi repository secrets `KUNCI_BASE64` (keystore PKCS12 dalam base64) dan `KUNCI_SANDI`.
+2. Tulis catatan rilis di `CATATAN.md`.
+3. Jalankan workflow **Buat APK Merqivoc Cashier** dan isi nomor versi.
+
+Build lokal (hasilnya belum ditandatangani):
+
 ```bash
 npx cap add android
 python3 tools/siapkan.py 1.0.0 1
 npx cap sync android
 cd android && ./gradlew assembleRelease
 ```
-The result is unsigned. The GitHub Actions workflow (run manually) builds, signs and publishes the APK.
 
-## Configuration
-- `capacitor.config.json`: application ID and name
-- `www/brand.js`: name, tagline, currency symbol
-- Repository secrets: `KUNCI_BASE64` (base64 PKCS12 keystore), `KUNCI_SANDI` (password)
+## Menyiapkan pemantauan jarak jauh
 
-## Project Structure
+1. Buat proyek Firebase, aktifkan **Realtime Database** dan login **Anonim**.
+2. Tempel isi `database.rules.json` ke tab **Rules**, lalu **Publish**.
+3. Jika memakai proyek sendiri, ganti `key` dan `db` di `www/pantau.js`.
+4. Di kedua perangkat: Pengaturan → Pemantauan jarak jauh → aktifkan, lalu pasangkan dengan kode.
+
+Tablet toko harus menyala dengan aplikasi terbuka agar data terbaru terkirim.
+
+## Struktur proyek
+
 ```
-www/       web application
-native/    Android sources
-tools/     Android preparation script
-.github/   build workflow
-docs/      screenshots
+www/       aplikasi web (index.html dan modul JavaScript)
+native/    kode Android: cetak Bluetooth dan simpan berkas
+tools/     skrip persiapan Android
+docs/      screenshot
 ```
 
-## Security
-- The PIN is optional and stored as a salted PBKDF2 hash. A one-time recovery code turns it off without deleting data.
-- Short PINs cannot resist offline guessing if device storage is extracted.
-- Without a PIN, anyone holding the device can open owner menus.
+Modul dimuat sebagai script biasa dan modul yang belakangan memperluas fungsi sebelumnya, jadi **urutan `<script>` di `index.html` penting**.
 
-## Backup and Restore
-Use Settings, Data. Backup files are unencrypted. Staff PINs are excluded; set them again on a new device.
+## Data dan keamanan
 
-## Troubleshooting
-- Camera does not open: allow the camera permission.
-- Printer not listed: pair it in Android Bluetooth settings first.
-- Build fails at key check: add both repository secrets.
+- Data usaha disimpan di IndexedDB `kasir`; preferensi di localStorage.
+- PIN bersifat opsional dan disimpan sebagai hash PBKDF2. PIN pendek tetap bisa ditebak jika penyimpanan perangkat diambil.
+- Tanpa PIN, siapa pun yang memegang perangkat bisa membuka menu pemilik.
+- Berkas backup **tidak dienkripsi** dan tidak memuat PIN karyawan. Simpan di tempat aman.
 
-## Contributing
-Open an issue first, keep changes small, and test a sale, backup and restore before sending a pull request.
+## Keterbatasan
 
-## License
-No license has been chosen yet, so all rights are reserved by the author.
+- Data tidak tersinkron antarperangkat; antrian hanya ada di satu perangkat.
+- Membatalkan antrian tidak membatalkan transaksi atau mengembalikan stok.
+- Belum ada tes otomatis.
+
+## Pemecahan masalah
+
+- Kamera tidak terbuka: izinkan akses kamera.
+- Printer tidak muncul: pasangkan dulu di Bluetooth Android.
+- "Gagal masuk ke server (400)": aktifkan login Anonim di Firebase.
+- "Server menolak (401)": pasang aturan database.
+
+## Kontribusi
+
+Buka issue lebih dulu, buat perubahan kecil, dan uji penjualan, backup, serta restore sebelum mengirim pull request.
+
+## Lisensi
+
+Belum ada lisensi yang dipilih, sehingga seluruh hak dipegang oleh pembuat.
+
+Dikembangkan oleh [fathul-oi](https://github.com/fathul-oi).
