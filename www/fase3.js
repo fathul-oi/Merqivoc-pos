@@ -9,7 +9,7 @@ let tabRiwayat=0;const riwayatL=riwayat;riwayat=()=>{riwayatL();const bar=docume
  const saring=()=>{view.querySelectorAll('#rw .item').forEach(el=>{const t=data.trx[el.querySelector('[data-i]').dataset.i];el.classList.toggle('sembunyi',!!t.utang!=!!tabRiwayat)});[...bar.children].forEach((b,i)=>b.className=i==tabRiwayat?'':'alt')};
  ['Lunas','Belum lunas'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tabRiwayat=i;saring()};bar.append(b)});new MutationObserver(saring).observe($('#rw'),{childList:true});saring()};
 const detailL=detail;detail=i=>{detailL(i);const t=data.trx[i];if(!t.utang)return;view.querySelector('.total').insertAdjacentHTML('afterend',`<div class="kartu"><b>Belum lunas: ${rp(t.utang)}</b><p>${esc(t.hutang.nama)}, ${esc(t.hutang.hp)}<br>${esc(t.hutang.alamat)}</p><button class="lunas" id="ln">Tandai lunas</button></div>`);
- $('#ln').onclick=async e=>{if(!e.target.dataset.ya){e.target.dataset.ya=1;return e.target.textContent='Ketuk lagi: uang '+rp(t.utang)+' diterima'}t.tunai+=t.utang;delete t.utang;delete t.hutang;t.lunasPada=Date.now();await save();detail(i)}};
+ $('#ln').onclick=async e=>{if(!e.target.dataset.ya){e.target.dataset.ya=1;return e.target.textContent='Ketuk lagi: uang '+rp(t.utang)+' diterima'}const {utang,hutang,...sisa}=t;data.trx[i]={...sisa,tunai:t.tunai+utang,lunasPada:Date.now()};await save();detail(i)}};
 
 // Pengaturan: Profil tersendiri, QRIS ke Keamanan, Tentang di bawah Umum
 const UANG={IDR:['Rp','id-ID'],USD:['$','en-US'],EUR:['€','de-DE'],MYR:['RM','ms-MY'],SGD:['S$','en-SG'],JPY:['¥','ja-JP'],SAR:['SR ','en-US']};
@@ -112,7 +112,7 @@ const listZ3=list;list=()=>{listZ3();const k=$('#sp')?.closest('.kartu');if(k)vi
 IK.jam||='M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18';IK.semua||='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z';IK.mejaplus||='M2 10h14M4 10v10M14 10v10M19 3v8M15 7h8';
 // Kasir: meja dan shift jadi ubin ikon, sebaris dengan Struk dan Scan
 const kasirZ4=kasir;kasir=()=>{kasirZ4();const baris=$('#sc').parentElement,ket=[],depan=[];
- view.querySelectorAll(':scope>.ringkas').forEach(k=>{if(/shift/i.test(k.querySelector('button')?.textContent)){k.classList.add('shiftbar');baris.before(k);return}k.querySelectorAll('button').forEach(b=>{const t=b.textContent.trim();b.className='';b.innerHTML=ubin(/shift/i.test(t)?'jam':/lepas/i.test(t)?'x':'mejaplus',esc(t));depan.push(b);b.remove()});
+ view.querySelectorAll(':scope>.ringkas').forEach(k=>{if(k.querySelector('input'))return k.classList.remove('ringkas');if(/shift/i.test(k.querySelector('button')?.textContent)){k.classList.add('shiftbar');baris.before(k);return}k.querySelectorAll('button').forEach(b=>{const t=b.textContent.trim();b.className='';b.innerHTML=ubin(/shift/i.test(t)?'jam':/lepas/i.test(t)?'x':'mejaplus',esc(t));depan.push(b);b.remove()});
   const sisa=k.textContent.trim();if(sisa)ket.push(sisa);k.classList.add('sembunyi')});
  baris.prepend(...depan);if(ket.length)baris.insertAdjacentHTML('afterend',`<small class="ket">${esc(ket.join(' • '))}</small>`)};
 document.head.insertAdjacentHTML('beforeend',`<style>

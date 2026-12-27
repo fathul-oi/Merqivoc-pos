@@ -125,14 +125,14 @@ function kasir(){view.innerHTML=`<h2>Kasir</h2><label for="ks">Nama kasir (ganti
  draw()}
 function kertas(rows,img){const c=document.createElement('canvas'),x=c.getContext('2d'),W=384;c.width=W;c.height=4000;x.fillStyle='#fff';x.fillRect(0,0,W,4000);x.fillStyle='#000';x.textBaseline='top';let y=8;
  if(img){const k=Math.min(1,200/img.width,160/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,(W-w)/2,y,w,h);y+=h+8}
- for(let [t,kanan,tengah,besar] of rows){t=tr(t);kanan=tr(kanan);x.font=(besar?(besar==2?'bold 26px':'bold 30px'):'22px')+' sans-serif';if(t==='-'){for(let i=0;i<W;i+=14)x.fillRect(i,y+10,8,2);y+=24;continue}
+ for(let [t,kanan,tengah,besar] of rows){t=tr(t);kanan=tr(kanan);x.font=(besar?(besar==3?'bold 96px':besar==2?'bold 26px':'bold 30px'):'22px')+' sans-serif';if(t==='-'){for(let i=0;i<W;i+=14)x.fillRect(i,y+10,8,2);y+=24;continue}
   const max=kanan?W-x.measureText(kanan).width-16:W,baris=[''];for(const ch of t){const i=baris.length-1;if(x.measureText(baris[i]+ch).width>max)baris.push(ch);else baris[i]+=ch}
-  if(kanan)x.fillText(kanan,W-x.measureText(kanan).width,y);for(const b of baris){x.fillText(b,tengah?(W-x.measureText(b).width)/2:0,y);y+=besar?(besar==2?32:36):28}}
+  if(kanan)x.fillText(kanan,W-x.measureText(kanan).width,y);for(const b of baris){x.fillText(b,tengah?(W-x.measureText(b).width)/2:0,y);y+=besar?(besar==3?112:besar==2?32:36):28}}
  const o=document.createElement('canvas');o.width=W;o.height=Math.ceil(y+8);o.className='cetak';o.getContext('2d').drawImage(c,0,0);return o}
 function label(nama,harga,kode){const d=document.createElement('div');new QRCode(d,{text:kode,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});return kertas([[nama,'',1],[harga?rp(harga):'','',1,1],[kode,'',1]],d.querySelector('canvas'))}
 async function done(t){view.innerHTML='<h2>Struk</h2><div id="st2"></div><div class="row"><button id="new">Transaksi baru</button></div>';$('#new').onclick=kasir;const box=$('#st2');let logo;if(data.toko.logo){logo=new Image();logo.src=data.toko.logo;try{await logo.decode()}catch{logo=null}}
  const n=v=>v.toLocaleString(BRAND.locale),asal=t.items.reduce((a,i)=>a+(i.asal??i.jual)*i.n,0),hemat=asal-t.total,T=v=>[v,'',1];
- printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],...(data.toko.alamat||'').split('\n').filter(Boolean).map(T),['-'],...(t.antri?[['ANTRIAN '+t.antri,'',1,2]]:[]),...(t.pelanggan?[['Pelanggan: '+t.pelanggan]]:[]),['No. '+noTrx(t,data.trx.indexOf(t))],[new Date(t.waktu).toLocaleString(BRAND.locale)],...(t.kasir?[['Kasir: '+t.kasir]]:[]),...(t.pesanan?[['Pesanan: '+t.pesanan]]:[]),['-'],
+ printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],...(data.toko.alamat||'').split('\n').filter(Boolean).map(T),['-'],...(t.antri?[['ANTRIAN '+String(t.antri).padStart(3,'0'),'',1,2]]:[]),...(t.pelanggan?[['Pelanggan: '+t.pelanggan]]:[]),['No. '+noTrx(t,data.trx.indexOf(t))],[new Date(t.waktu).toLocaleString(BRAND.locale)],...(t.kasir?[['Kasir: '+t.kasir]]:[]),...(t.pesanan?[['Pesanan: '+t.pesanan]]:[]),['-'],
  ...t.items.flatMap(i=>{const h=i.asal??i.jual;return[[i.nama],['   '+i.n+' x '+n(h),n(h*i.n)],...(h>i.jual?[['   Diskon '+(i.pot||Math.round((h-i.jual)/h*100)+'%'),'-'+n((h-i.jual)*i.n)]]:[])]}),['-'],
  ...(hemat?[['Subtotal',n(asal)],['Total diskon','-'+n(hemat)]]:[]),['TOTAL',rp(t.total),0,2],...(t.metode=='QRIS'?[['Bayar','QRIS']]:[['Tunai',n(t.tunai)],['Kembali',n(t.kembali)]]),...(t.hutang?[['BELUM LUNAS','',1,2],['Sisa hutang',rp(t.utang)],['Nama: '+t.hutang.nama],['HP: '+t.hutang.hp],['Alamat: '+t.hutang.alamat]]:[]),['-'],...(hemat?[T('Anda hemat '+rp(hemat))]:[]),T('Terima kasih sudah berbelanja'),T('Sampai jumpa kembali')],logo),box)}
 function escpos(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,out=[27,64];for(let y0=0;y0<h;y0+=128){const n=Math.min(128,h-y0);out.push(29,118,48,0,w/8,0,n,0);for(let y=y0;y<y0+n;y++)for(let bx=0;bx<w/8;bx++){let v=0;for(let i=0;i<8;i++){const o=(y*w+bx*8+i)*4;if(d[o]*.3+d[o+1]*.59+d[o+2]*.11<165)v|=128>>i}out.push(v)}}out.push(10,10,10);return new Uint8Array(out)}
@@ -206,6 +206,7 @@ navigator.storage?.persist?.();
 <script src="ux.js"></script>
 <script src="fase3.js"></script>
 <script src="pantau.js"></script>
+<script src="antrian.js"></script>
 <script src="tema.js"></script>
 <script src="kembali.js"></script><script src="native.js"></script>
 <script src="versi.js"></script>

@@ -2,7 +2,7 @@
 const petugas=()=>(data.staf||[]).filter(s=>s.aktif&&s.pin),label2=s=>esc(s.nama+(s.jabatan?' · '+s.jabatan:''));
 const opsiStaf=pilih=>'<option value="">Pilih karyawan</option>'+petugas().map(s=>`<option value="${esc(s.id)}" ${s.nama==pilih?'selected':''}>${label2(s)}</option>`).join('');
 async function pinStaf(id){const s=petugas().find(x=>x.id==id);if(!s)return null;const ok=await masukStaf(s);tutupLayar();if(ok)await save();return ok?s:null}
-const antriBaru=()=>Math.max(0,...(data.trx||[]).filter(t=>tgl(t.waktu)==tgl(Date.now())).map(t=>t.antri||0))+1;
+const antriBaru=()=>window.antriBerikut();
 const tautLama=taut;taut=()=>{const x=tautLama();if(data.mode=='antrian'){x.antri=antriBaru();const n=$('#pl')?.value.trim();if(n)x.pelanggan=n}return x};
 const kasirV=kasir;kasir=()=>{kasirV();
  if(petugas().length){const lama=$('#ks'),s=document.createElement('select');s.id='ks';s.innerHTML=opsiStaf(data.kasirAktif);
