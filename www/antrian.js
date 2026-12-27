@@ -54,13 +54,13 @@ addEventListener('DOMContentLoaded',()=>{const asli=window.tombolKembali;window.
 document.head.insertAdjacentHTML('beforeend',`<style>
 .q-utama{width:100%;min-height:68px;font-size:20px}.q-tab{display:flex;gap:6px;overflow-x:auto;margin:14px 0}.q-tab button{white-space:nowrap}
 .q-kartu{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:14px!important}.q-kartu .row{grid-column:1/-1}.q-no{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
-#layar{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:2vh;padding:3vh 4vw;overflow:auto;color:#fff;text-align:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pri),#fff 20%),var(--pri) 45%,#14080a)}
+#layar{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:2vh;padding:3vh 4vw;overflow:auto;color:#EADCC8;text-align:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pri),#EADCC8 20%),var(--pri) 45%,#0A0F14)}
 #layar .q-kepala{display:flex;gap:12px;align-items:center;font-size:3.5vmin}#layar .q-kepala img{height:7vmin}
-.q-besar,.q-bawah>div{background:#ffffff1a;border:1px solid #ffffff40;border-radius:28px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.q-besar,.q-bawah>div{background:#EADCC81a;border:1px solid #EADCC840;border-radius:28px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .q-besar{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;font-size:3.5vmin;letter-spacing:.12em}.q-besar strong{font-size:34vmin;line-height:1.05;letter-spacing:0;font-variant-numeric:tabular-nums}.q-besar em{font-size:6vmin;font-style:normal}
 .q-besar strong.baru{animation:qb 1s cubic-bezier(.2,.9,.2,1.2)}@keyframes qb{from{opacity:0;transform:scale(.5)}}
 .q-bawah{display:flex;gap:2vw;width:100%}.q-bawah>div{flex:1;padding:2vh 2vw;font-size:2.6vmin}.q-bawah b{display:block;font-size:5.5vmin;white-space:pre-wrap}
-#layar footer{font-size:2.4vmin;opacity:.75}nav2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}nav2 button{background:#ffffff26}
+#layar footer{font-size:2.4vmin;opacity:.75}nav2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}nav2 button{background:#EADCC826}
 @media(prefers-reduced-motion:reduce){.q-besar strong.baru{animation:none}}
 </style>`);
 })();

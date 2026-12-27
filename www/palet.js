@@ -2,10 +2,14 @@
 (()=>{
 document.head.insertAdjacentHTML('beforeend',`<style>
 :root{--navy:#0A0F14;--deep:#0F3D3E;--teal:#2E6F73;--aqua:#7FB3B8;--cream:#EADCC8;--warn:#C6601F}
-:root[data-mode=light]{--bg:#F6F0E6;--card:#FFFCF7;--ink:var(--navy);--mut:#46595c;--line:#0f3d3e22;--acc:var(--teal)}
-:root[data-mode=dark]{--bg:var(--navy);--card:var(--deep);--ink:#F4ECDF;--mut:#A8C6C9;--line:#7fb3b83d;--acc:var(--aqua)}
+:root[data-mode=light]{--bg:#EADCC8;--card:color-mix(in srgb,#EADCC8 80%,#7FB3B8);--ink:#0F3D3E;--mut:color-mix(in srgb,#2E6F73 55%,#0F3D3E);--line:#2E6F7340;--acc:#2E6F73}
+:root[data-mode=dark]{--bg:#0F3D3E;--card:color-mix(in srgb,#0F3D3E 68%,#2E6F73);--ink:#EADCC8;--mut:color-mix(in srgb,#7FB3B8 60%,#EADCC8);--line:#7FB3B855;--acc:#7FB3B8}
+:root[data-mode] :is(#pay,#bayarbar button,.q-utama,.fab){background:#C6601F!important;color:#EADCC8!important}
+:root[data-mode] #bn [aria-current]{background:#C6601F;color:#EADCC8}
+:root[data-mode] .ubin .ik{background:#2E6F73;color:#EADCC8}
+input::placeholder{color:var(--mut)}
 :root[data-mode] .del{color:var(--warn)}
-:root[data-mode] #splash{background:radial-gradient(90% 60% at 50% 38%,var(--teal),var(--deep) 45%,var(--navy))}
+:root[data-mode] #splash{background:radial-gradient(90% 60% at 50% 38%,var(--teal),var(--deep) 75%)}
 #view .stats+.stats{margin-top:12px}.laris .item{justify-content:space-between}.peringatan{border-left:4px solid var(--warn)!important}
 </style>`);
 // pindahkan warna bawaan lama ke palet baru satu kali; warna pilihan sendiri tidak diubah

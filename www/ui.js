@@ -8,7 +8,7 @@ function hias(){document.querySelectorAll('main button,#potong button,label[for=
 new MutationObserver(hias).observe(document.body,{childList:true,subtree:true});
 document.head.insertAdjacentHTML('beforeend',`<style>body{font-family:Inter,Roboto,system-ui,sans-serif}.ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vertical-align:-3px}
 button:has(>.ik){display:inline-flex;align-items:center;justify-content:center;gap:8px}button[hidden]{display:none}button,input,select,textarea{border-radius:12px}
-.item,.stat,.kartu{border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:16px;box-shadow:0 1px 3px #0000000a}.stat.utama{background:linear-gradient(135deg,var(--sec),color-mix(in srgb,var(--sec) 75%,#000));box-shadow:0 8px 24px color-mix(in srgb,var(--sec) 25%,transparent)}
+.item,.stat,.kartu{border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:16px;box-shadow:0 1px 3px #0A0F140a}.stat.utama{background:linear-gradient(135deg,var(--sec),color-mix(in srgb,var(--sec) 75%,#0A0F14));box-shadow:0 8px 24px color-mix(in srgb,var(--sec) 25%,transparent)}
 h2{letter-spacing:-.01em}:focus-visible{outline:3px solid var(--aks);outline-offset:2px}#view{animation:muncul .2s}.kat{display:flex;align-items:center;gap:8px;margin:24px 4px 0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}</style>`);
 const aturUi=settings;settings=()=>{aturUi();const cari=s=>view.querySelector(s)?.closest('section');
  const tp=view.querySelector('#tp').parentElement,sec=document.createElement('section');sec.className='kartu';sec.innerHTML='<h2>Tampilan</h2>';sec.append(tp);

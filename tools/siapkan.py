@@ -35,8 +35,8 @@ open(gaya, 'w').write(x)
 open(app + '/res/values/colors.xml', 'w').write('''<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#0A0F14</color>
-    <color name="colorPrimaryDark">#4f1f25</color>
-    <color name="colorAccent">#C6B7A2</color>
+    <color name="colorPrimaryDark">#0F3D3E</color>
+    <color name="colorAccent">#7FB3B8</color>
 </resources>''')
 g = open('android/app/build.gradle').read()
 g = re.sub(r'versionCode \d+', 'versionCode ' + sys.argv[2], g)
