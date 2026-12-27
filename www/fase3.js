@@ -9,7 +9,7 @@ let tabRiwayat=0;const riwayatL=riwayat;riwayat=()=>{riwayatL();const bar=docume
  const saring=()=>{view.querySelectorAll('#rw .item').forEach(el=>{const t=data.trx[el.querySelector('[data-i]').dataset.i];el.classList.toggle('sembunyi',!!t.utang!=!!tabRiwayat)});[...bar.children].forEach((b,i)=>b.className=i==tabRiwayat?'':'alt')};
  ['Lunas','Belum lunas'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tabRiwayat=i;saring()};bar.append(b)});new MutationObserver(saring).observe($('#rw'),{childList:true});saring()};
 const detailL=detail;detail=i=>{detailL(i);const t=data.trx[i];if(!t.utang)return;view.querySelector('.total').insertAdjacentHTML('afterend',`<div class="kartu"><b>Belum lunas: ${rp(t.utang)}</b><p>${esc(t.hutang.nama)}, ${esc(t.hutang.hp)}<br>${esc(t.hutang.alamat)}</p><button class="lunas" id="ln">Tandai lunas</button></div>`);
- $('#ln').onclick=async e=>{if(!e.target.dataset.ya){e.target.dataset.ya=1;return e.target.textContent='Ketuk lagi: uang '+rp(t.utang)+' diterima'}const {utang,hutang,...sisa}=t;data.trx[i]={...sisa,tunai:t.tunai+utang,lunasPada:Date.now()};await save();detail(i)}};
+ $('#ln').onclick=async e=>{if(!e.target.dataset.ya){e.target.dataset.ya=1;return e.target.textContent='Ketuk lagi: uang '+rp(t.utang)+' diterima'}const {utang,hutang,...sisa}=t;data.trx[i]={...sisa,tunai:t.tunai+utang,lunasPada:Date.now(),lunasJumlah:utang,lunasShift:(data.shift||[]).find(s=>!s.selesai&&s.nama==data.kasirAktif)?.id};await save();detail(i)}};
 
 // Pengaturan: Profil tersendiri, QRIS ke Keamanan, Tentang di bawah Umum
 const UANG={IDR:['Rp','id-ID'],USD:['$','en-US'],EUR:['€','de-DE'],MYR:['RM','ms-MY'],SGD:['S$','en-SG'],JPY:['¥','ja-JP'],SAR:['SR ','en-US']};

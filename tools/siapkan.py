@@ -23,18 +23,18 @@ shutil.rmtree(app + '/res/mipmap-anydpi-v26', ignore_errors=True)
 # Splash Android: warna sama dengan ikon, logo agak di atas tengah
 for f in glob.glob(app + '/res/drawable*/splash.png'):
     w, h = Image.open(f).size
-    kanvas = Image.new('RGB', (w, h), '#6A2931')
+    kanvas = Image.new('RGB', (w, h), '#0A0F14')
     sisi = int(min(w, h) * .5)
     l = ikon.resize((sisi, sisi))
     kanvas.paste(l, ((w - sisi) // 2, int(h * .4) - sisi // 2), l)
     kanvas.save(f)
 gaya = app + '/res/values/styles.xml'
 x = open(gaya).read()
-x = x.replace('<item name="android:background">@drawable/splash</item>', '<item name="android:background">@drawable/splash</item>\n        <item name="windowSplashScreenBackground">#6A2931</item>')
+x = x.replace('<item name="android:background">@drawable/splash</item>', '<item name="android:background">@drawable/splash</item>\n        <item name="windowSplashScreenBackground">#0A0F14</item>')
 open(gaya, 'w').write(x)
 open(app + '/res/values/colors.xml', 'w').write('''<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#6A2931</color>
+    <color name="colorPrimary">#0A0F14</color>
     <color name="colorPrimaryDark">#4f1f25</color>
     <color name="colorAccent">#C6B7A2</color>
 </resources>''')

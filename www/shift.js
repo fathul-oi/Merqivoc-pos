@@ -1,6 +1,6 @@
 // Fase 3-4: detail karyawan, shift, kinerja, ringkasan periode
 const jam=w=>new Date(w).toLocaleString(BRAND.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),lama=ms=>Math.floor(ms/36e5)+' j '+Math.floor(ms%36e5/6e4)+' m';
-const shiftAktif=n=>(data.shift||[]).find(s=>s.nama==n&&!s.selesai),trxShift=s=>(data.trx||[]).filter(t=>t.shift==s.id),jumlah=a=>a.reduce((x,t)=>x+t.total-(t.utang||0),0);
+const shiftAktif=n=>(data.shift||[]).find(s=>s.nama==n&&!s.selesai),trxShift=s=>(data.trx||[]).filter(t=>t.shift==s.id),jumlah=a=>a.reduce((x,t)=>x+t.total,0),diterima=a=>a.reduce((x,t)=>x+t.total-(t.utang||0)-(t.lunasJumlah||0),0);
 const bolehJual=()=>{if(['admin','kasir'].includes(peranKini())&&!shiftAktif(data.kasirAktif)){say('Tekan Mulai shift dulu.');return false}return true};
 const sayaSaja=()=>['admin','kasir','tamu'].includes(peranKini())?data.kasirAktif||'-':'';
 function awalPeriode(p){const d=new Date();d.setHours(0,0,0,0);if(p=='minggu')d.setDate(d.getDate()-(d.getDay()+6)%7);if(p=='bulan')d.setDate(1);return tgl(d)}
@@ -11,7 +11,7 @@ const kasirS=kasir;kasir=()=>{kasirS();const d=document.createElement('div');d.c
   d.querySelector('button').onclick=async e=>{if(!n)return say('Isi nama kasir dulu.');
    if(!s){data.kasirAktif=n;(data.shift||=[]).push({id:'s'+Date.now().toString(36),nama:n,mulai:Date.now(),selesai:0})}
    else{if(Object.keys(cart).length)return say('Selesaikan atau kosongkan keranjang dulu.');const t=e.currentTarget;if(!t.dataset.ya){t.dataset.ya=1;return t.textContent='Ketuk lagi untuk akhiri'}s.selesai=Date.now()}
-   await save();gambar();if(s){const t=trxShift(s);say(`Shift selesai: ${lama(s.selesai-s.mulai)}, ${t.length} transaksi, tunai ${rp(jumlah(t.filter(x=>x.metode!='QRIS')))}, QRIS ${rp(jumlah(t.filter(x=>x.metode=='QRIS')))}`)}}};
+   await save();gambar();if(s){const t=trxShift(s);say(`Shift selesai: ${lama(s.selesai-s.mulai)}, ${t.length} transaksi, tunai ${rp(diterima(t.filter(x=>x.metode!='QRIS'))+(data.trx||[]).filter(x=>x.lunasShift==s.id).reduce((a,x)=>a+x.lunasJumlah,0))}, QRIS ${rp(diterima(t.filter(x=>x.metode=='QRIS')))}`)}}};
  $('#ks').addEventListener('change',gambar);gambar()};
 function kinerja(){if(!open)return;view.innerHTML='<h2>Kinerja karyawan</h2><div id="pr3"></div><select id="fn" aria-label="Karyawan"></select><div id="kj"></div>';
  const saya=sayaSaja(),nama=saya?[saya]:[...new Set([...(data.staf||[]).map(s=>s.nama),...(data.shift||[]).map(s=>s.nama)])];$('#fn').innerHTML='<option value="">Semua karyawan</option>'+nama.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');let cocok;if(saya){$('#fn').value=saya;$('#fn').style.display='none'}

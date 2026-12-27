@@ -27,7 +27,7 @@ small{color:var(--mut)}.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.p
 .seg{display:flex;gap:8px}.seg label{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card)}.seg label:has(:checked){border-color:var(--pri)}input[type=radio],input[type=checkbox]{width:20px;min-height:20px}#pay{width:100%;min-height:52px}
 
 canvas.cetak{display:block;width:100%;max-width:300px;background:#fff;border-radius:12px;margin-top:12px}.logo{display:block;width:100%;max-width:340px;margin:auto;background:#F3ECE2;border-radius:18px}
-#splash{position:fixed;inset:0;z-index:9;background:#6A2931;display:flex;align-items:center;justify-content:center;padding:24px;animation:hilang .4s 1.1s forwards}#splash img{max-width:340px;width:100%}@keyframes hilang{to{opacity:0;visibility:hidden}}
+#splash{position:fixed;inset:0;z-index:9;background:#0A0F14;display:flex;align-items:center;justify-content:center;padding:24px;animation:hilang .4s 1.1s forwards}#splash img{max-width:340px;width:100%}@keyframes hilang{to{opacity:0;visibility:hidden}}
 #cam{margin-top:8px}#pr{display:none}@media print{body{padding:0}body>*{display:none!important}body>#pr{display:block!important}#pr img{width:48mm}@page{margin:0}}
 #msg{pointer-events:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:5;padding:10px 14px;background:var(--card);border:2px solid var(--pri);border-radius:14px;text-align:center}#msg:empty{display:none}
 #kunci{position:fixed;inset:0;z-index:8;overflow:auto;display:flex;background:var(--bg);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
@@ -170,7 +170,7 @@ function beranda(){const all=data.trx||[],hari=d=>new Date(d).toDateString(),kin
  <h2>Transaksi terbaru</h2>${all.map(baris).slice(-5).reverse().join('')||'<small>Belum ada transaksi.</small>'}`;
  $('#gl').onclick=()=>{mauLaporan=true;show('atur')};$('#gk').onclick=()=>show('kasir');$('#gp').onclick=()=>{tambah=true;show('produk')};ikat()}
 function detail(i){const t=data.trx[i];view.innerHTML=`<h2>${noTrx(t,i)}</h2><small>${new Date(t.waktu).toLocaleString(BRAND.locale)}, ${t.metode||'Tunai'}<br>Kasir: ${esc(t.kasir||'-')}${t.pesanan?', '+esc(t.pesanan):''}</small>${t.items.map(x=>`<div class="item"><div>${esc(x.nama)}<br><small>${x.n} x ${rp(x.jual)}</small></div><b>${rp(x.n*x.jual)}</b></div>`).join('')}<p class="total">Total ${rp(t.total)}</p><p>Dibayar ${rp(t.tunai)}, kembali ${rp(t.kembali)}</p><div class="row"><button id="cu">Cetak ulang struk</button><button class="alt" id="bk">Kembali</button></div>`;$('#cu').onclick=()=>done(t);$('#bk').onclick=riwayat}
-const BAWAAN={mode:'system',pri:'#6A2931',sec:'#6A2931',aks:'#C6B7A2'},PRESET={Merqivoc:['#6A2931','#6A2931','#C6B7A2'],'Emerald Green':['#047857','#064e3b','#fbbf24'],Purple:['#7c3aed','#3b0764','#f59e0b'],'Rose Pink':['#be185d','#500724','#fb923c'],Orange:['#c2410c','#431407','#facc15'],Midnight:['#27355f','#0b1020','#38bdf8'],Teal:['#0f766e','#042f2e','#f59e0b']};
+const BAWAAN={mode:'system',pri:'#2E6F73',sec:'#0F3D3E',aks:'#7FB3B8'},PRESET={Merqivoc:['#2E6F73','#0F3D3E','#7FB3B8'],Maroon:['#6A2931','#6A2931','#C6B7A2'],'Emerald Green':['#047857','#064e3b','#fbbf24'],Purple:['#7c3aed','#3b0764','#f59e0b'],'Rose Pink':['#be185d','#500724','#fb923c'],Orange:['#c2410c','#431407','#facc15'],Midnight:['#27355f','#0b1020','#38bdf8'],Teal:['#0f766e','#042f2e','#f59e0b']};
 let tema={...BAWAAN};try{tema={...tema,...JSON.parse(localStorage.getItem('merqivoc-tema'))}}catch{}
 if(tema.pri=='#0b63f6'&&tema.sec=='#0a1a4a'&&tema.aks=='#ffa51f')Object.assign(tema,{pri:BAWAAN.pri,sec:BAWAAN.sec,aks:BAWAAN.aks});
 const teks=h=>{const [r,g,b]=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.179?'#000':'#fff'};
@@ -208,6 +208,8 @@ navigator.storage?.persist?.();
 <script src="pantau.js"></script>
 <script src="antrian.js"></script>
 <script src="tema.js"></script>
+<script src="palet.js"></script>
+<script src="lanjut.js"></script>
 <script src="kembali.js"></script><script src="native.js"></script>
 <script src="versi.js"></script>
 <script src="update.js"></script>

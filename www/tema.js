@@ -60,7 +60,7 @@ const sp=$('#splash');if(sp){sp.innerHTML=`<div class="lambang"><img src="icon-5
 // Navigasi bawah memakai ikon dan hak akses dari menu yang sudah ada
 const bn=document.createElement('div');bn.id='bn';bn.setAttribute('role','navigation');document.body.append(bn);
 const asal=t=>document.querySelector(`nav [data-t="${t}"]`);
-[['beranda','Beranda'],['kasir','Kasir'],['produk','Produk'],['riwayat','Transaksi'],['','Lainnya']].forEach(([t,n])=>{const b=document.createElement('button');b.type='button';b.dataset.ke=t;if(!t)b.id='lainnya';
+[['beranda','Beranda'],['kasir','Kasir'],['produk','Produk'],['laporan','Laporan'],['','Lainnya']].forEach(([t,n])=>{const b=document.createElement('button');b.type='button';b.dataset.ke=t;if(!t)b.id='lainnya';
  b.innerHTML=(t?asal(t)?.querySelector('svg')?.outerHTML||'':'<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>')+`<span>${n}</span>`;
  b.onclick=()=>t?show(t):aturMenu(!document.body.classList.contains('laci'));bn.append(b)});
 const tandai=()=>bn.querySelectorAll('button').forEach(b=>{const t=b.dataset.ke;if(t){b.style.display=asal(t)?.style.display||'';t==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}});
