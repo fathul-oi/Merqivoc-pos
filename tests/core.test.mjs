@@ -17,13 +17,13 @@ test('Firebase dan fitur Pantau sudah bersih terhapus', () => {
   assert.doesNotMatch(read('README.md'), /firebasedatabase|AIzaSy/i);
 });
 
-test('Versi aplikasi konsisten 1.1.0 di semua file konfigurasi', () => {
+test('Versi aplikasi konsisten 1.3.0 di semua file konfigurasi', () => {
   const pkg = JSON.parse(read('package.json'));
   const tauri = JSON.parse(read('desktop/src-tauri/tauri.conf.json'));
-  assert.equal(pkg.version, '1.1.0');
-  assert.equal(tauri.version, '1.1.0');
-  assert.match(read('www/versi.js'), /VERSI='1\.1\.0'/);
-  assert.match(read('www/sw.js'), /kasir-v36/);
+  assert.equal(pkg.version, '1.3.0');
+  assert.equal(tauri.version, '1.3.0');
+  assert.match(read('www/versi.js'), /VERSI='1\.3\.0'/);
+  assert.match(read('www/sw.js'), /kasir-v38/);
 });
 
 test('CSP Tauri aktif dan aset Qivo + Versi A tersedia', () => {

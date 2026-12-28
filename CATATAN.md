@@ -1,3 +1,32 @@
+VERSI 1.3.0 — Tahap C: Harga Grosir Bertingkat & Ekspor Laporan PDF
+
+Fitur Baru
+• Harga grosir bertingkat (www/grosir.js): atur harga khusus berdasarkan jumlah minimal pembelian per produk lewat Pengaturan → Kasir & Fitur (opsional, backup lama tetap kompatibel)
+• Ekspor laporan PDF (www/laporan-pdf.js): ringkasan 1 halaman siap cetak/Simpan PDF berisi omzet, laba kotor, transaksi, barang terjual, metode pembayaran (Tunai/QRIS/Kasbon), dan 10 produk terlaris — 100% offline tanpa library berat
+• Panduan Pengguna diperbarui untuk Harga Grosir Bertingkat dan Ekspor Laporan PDF
+
+Pengujian
+• Menambahkan tests/tahap-c.test.mjs (uji perhitungan tier grosir, agregasi ringkasan laporan PDF, kompatibilitas produk lama tanpa field grosir, dan sintaks JS)
+
+---
+VERSI 1.2.0 — Tahap B: Kecepatan Kasir, Pesan Ramah Pemula, Panduan & Aksesibilitas
+
+Performa
+• Menambahkan www/perf.js dengan indeks pencarian ter-cache dan debounce halus untuk menjaga kecepatan saat daftar produk mencapai ribuan item
+
+Pengalaman Pemula & Panduan
+• Menambahkan www/pesan.js yang mengubah pesan error teknis (penyimpanan penuh, printer putus, izin Bluetooth, kamera QR) menjadi penjelasan masalah + cara memperbaiki
+• Memperbarui Panduan Pengguna di www/lanjut.js agar mencakup Asisten Qivo dan Koneksi Layar Antrian Toko (Wi-Fi Lokal & Bluetooth Terkunci)
+• Menghubungkan tombol "Mulai tur aplikasi" di Panduan langsung ke tour interaktif Qivo
+
+Aksesibilitas & Keyboard
+• Menambahkan pintasan keyboard desktop: Esc untuk menutup popup/modal, Ctrl+K atau '/' untuk membuka pencari fitur Qivo
+• Menambahkan atribut aria-live/status pada pesan aplikasi dan memperbesar target sentuh navigasi minimal 48px
+
+Pengujian
+• Menambahkan tests/tahap-b.test.mjs (uji kecepatan 3.000 produk, terjemahan pesan error, cakupan panduan, sintaks JS)
+
+---
 VERSI 1.1.0 — Desain Ulang Versi A, Asisten Qivo, & Layar Toko Offline
 
 Tampilan

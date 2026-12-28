@@ -10,7 +10,7 @@ const settingsL=settings;settings=()=>{settingsL();const bar=view.querySelector(
  kartu('perangkat','<h2>Printer struk</h2><p>Nyalakan printer Bluetooth dan pasangkan di pengaturan Android, lalu coba cetak. Pilih cara 1 atau 2 sesuai printer Anda.</p><button type="button">Tes cetak</button><div></div>').querySelector('button').onclick=e=>printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],['TES CETAK','',1,2],['-'],[new Date().toLocaleString(BRAND.locale),'',1],['Lebar kertas','58 mm']]),e.target.nextElementSibling);
  kartu('tampilan','<h2>Warna dan mode</h2><button type="button">Atur tampilan</button>').querySelector('button').onclick=()=>tampilan();
  kartu('karyawan','<h2>Karyawan</h2><p>Tambah karyawan, atur izin, dan PIN.</p><button type="button">Kelola karyawan</button>').querySelector('button').onclick=()=>show('karyawan');
- const kl=kartu('layar','<h2>Koneksi Layar Antrian Toko</h2><p>Sambungkan HP/tablet kasir ke TV atau tablet pelanggan lewat Wi-Fi Lokal atau Bluetooth Terkunci — 100% offline tanpa Firebase.</p><button type="button">Buka pengaturan layar toko</button>');
+ const kl=kartu('layar','<h2>Koneksi Layar Antrian Toko</h2><p>Sambungkan HP/tablet kasir ke TV atau tablet pelanggan lewat Wi-Fi Lokal atau Bluetooth Terkunci — 100% offline-lokal tanpa internet.</p><button type="button">Buka pengaturan layar toko</button>');
  kl.querySelector('button').onclick=()=>{show('antrian');setTimeout(()=>document.querySelector('#qpair')?.click(),60)};
  const kq=kartu('qivo',`<div style="display:flex;gap:12px;align-items:center"><img src="assets/qivo-wave.png" alt="Qivo" style="width:64px;height:64px;border-radius:16px;background:#F6F2EB;object-fit:contain"><div><h2 style="margin:0">Asisten Qivo</h2><small>Panduan awal & gelembung pencarian fitur offline.</small></div></div><label class="item" style="margin-top:12px"><input type="checkbox" id="qv_on" ${(data.qivo?.aktif!==false)?'checked':''}><div>Tampilkan gelembung Qivo</div></label><button type="button" class="alt" id="qv_tour">Ulangi Tour Pertama Kali</button>`);
  kq.querySelector('#qv_on').onchange=async e=>{data.qivo={...(data.qivo||{}),aktif:e.target.checked};await save();window.qivoSegar?.();say(e.target.checked?'Asisten Qivo diaktifkan.':'Asisten Qivo disembunyikan.')};
@@ -35,10 +35,14 @@ const P=[['Memulai','Mengenal Beranda','Anda tahu kondisi toko hari ini.','Buka 
 ['Perangkat','Menghubungkan printer','Printer siap dipakai.','Pasangkan printer di Bluetooth Android|Buka Pengaturan, Perangkat & Printer|Ketuk Tes cetak'],
 ['Perangkat','Memakai barcode','Barang masuk keranjang otomatis.','Buka Kasir|Ketuk Scan, atau gunakan alat scan|Arahkan ke barcode'],
 ['Keamanan data','Membuat backup','Anda punya salinan data.','Buka Pengaturan, Data & Backup|Ketuk tombol cadangkan|Simpan berkasnya di luar tablet'],
-['Keamanan data','Memulihkan data','Data kembali seperti saat dicadangkan.','Buka Pengaturan, Data & Backup|Pilih berkas cadangan|Setujui konfirmasi']];
+['Keamanan data','Memulihkan data','Data kembali seperti saat dicadangkan.','Buka Pengaturan, Data & Backup|Pilih berkas cadangan|Setujui konfirmasi'],
+['Asisten Qivo','Memakai dan mematikan Qivo','Anda cepat menemukan fitur tanpa bingung.','Ketuk gelembung kecil Qivo di sudut bawah|Ketik kata kunci seperti kasbon, struk, atau layar|Untuk mematikan, buka Pengaturan → Asisten Qivo'],
+['Produk','Harga grosir bertingkat','Harga otomatis lebih murah untuk pembelian banyak.','Buka Pengaturan → Kasir & Fitur|Ketuk Atur Harga Grosir Bertingkat|Pilih produk, isi jumlah minimal & harga satuan lalu Simpan'],
+['Laporan','Ekspor laporan PDF','Ringkasan omzet & produk terlaris siap dicetak atau disimpan sebagai PDF.','Buka menu Laporan|Ketuk Ekspor Laporan PDF|Tekan Cetak / Simpan PDF'],
+['Antrian','Menyambungkan Layar Antrian Toko','Pelanggan melihat nomor di TV/tablet tanpa membalik HP kasir.','Buka menu Antrian|Ketuk Hubungkan Layar Toko|Pilih Wi-Fi Lokal (scan QR + PIN 6 digit) atau Bluetooth Terkunci|Tekan Buka Layar Pelanggan']];
 function panduan(){view.innerHTML='<h2>Panduan Pengguna</h2><input id="cg" type="search" placeholder="Cari bantuan, misalnya: struk" aria-label="Cari panduan"><div id="dg"></div><button type="button" class="alt" id="tr">Mulai tur aplikasi</button>';
  const isi=()=>{const q=$('#cg').value.toLowerCase();let g='';$('#dg').innerHTML=P.filter(x=>x.join(' ').toLowerCase().includes(q)).map(([k,j,h,l])=>`${k!=g?`<h2>${g=k}</h2>`:''}<details class="kartu"><summary><b>${j}</b></summary><ol>${l.split('|').map(s=>`<li>${s}</li>`).join('')}</ol><p><small>Hasil: ${h}</small></p></details>`).join('')||'<p>Tidak ditemukan. Coba kata lain.</p>'};
- $('#cg').oninput=isi;$('#tr').onclick=()=>tur();isi()}
+ $('#cg').oninput=isi;$('#tr').onclick=()=>window.qivoMulaiTour?window.qivoMulaiTour():tur();isi()}
 // tombol panduan di Pengaturan membuka halaman panduan
 view.addEventListener('click',e=>{if(/panduan aplikasi|app tour/i.test(e.target.closest('button')?.textContent||'')){e.stopPropagation();show('panduan')}},true);
 

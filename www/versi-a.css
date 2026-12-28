@@ -441,3 +441,10 @@ input, select {
     animation: none !important;
   }
 }
+
+/* Tahap B Aksesibilitas: target sentuh, huruf sistem besar, & kontras tinggi */
+nav [data-t] { min-height: 48px; }
+summary { min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 480px) {
+  .qpair-pin { font-size: 22px; }
+}
