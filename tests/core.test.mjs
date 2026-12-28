@@ -23,7 +23,7 @@ test('Versi aplikasi konsisten 1.3.0 di semua file konfigurasi', () => {
   assert.equal(pkg.version, '1.3.0');
   assert.equal(tauri.version, '1.3.0');
   assert.match(read('www/versi.js'), /VERSI='1\.3\.0'/);
-  assert.match(read('www/sw.js'), /kasir-v38/);
+  assert.match(read('www/sw.js'), /kasir-v39/);
 });
 
 test('CSP Tauri aktif dan aset Qivo + Versi A tersedia', () => {
@@ -83,4 +83,9 @@ test('Perhitungan diskon, kasbon, dan format nomor antrian 3 digit', () => {
   assert.equal(total, 43200);
   assert.equal(utang, 23200);
   assert.equal(String(7).padStart(3, '0'), '007');
+});
+
+test('Tauri tidak menambah nonce style (CSS suntikan JS tidak diblokir)', () => {
+  const c = JSON.parse(fs.readFileSync(new URL('../desktop/src-tauri/tauri.conf.json', import.meta.url)));
+  assert.ok(c.app.security.dangerousDisableAssetCspModification.includes('style-src'));
 });
