@@ -1,9 +1,25 @@
 <p align="center"><img src="www/logo.png" alt="Merqivoc" width="360"></p>
 
-<h3 align="center">Aplikasi kasir Android untuk toko, kafe, dan warung</h3>
+<h3 align="center">Aplikasi kasir Android dan Windows untuk toko, kafe, dan warung</h3>
 <p align="center"><i>Smart Business, Made Easy.</i></p>
 
 Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline**: penjualan, stok, dan laporan berjalan di perangkat tanpa akun dan tanpa internet. Internet hanya dipakai untuk memeriksa pembaruan dan pemantauan jarak jauh (opsional).
+
+## Unduh
+
+Buka halaman [Releases](https://github.com/fathul-oi/Merqivoc-pos/releases), lalu pilih berkas sesuai perangkat:
+
+| Perangkat | Berkas | Cara pasang |
+|---|---|---|
+| **Android** (HP atau tablet) | `MERQIVOC.apk` | Buka berkas, lalu izinkan pemasangan dari sumber tersebut |
+| **Windows** 10/11 64-bit (PC atau laptop) | `Merqivoc-Setup.exe` | Jalankan; jika muncul SmartScreen, pilih *More info* lalu *Run anyway* |
+
+| Kemampuan | Android | Windows |
+|---|---|---|
+| Cetak struk | Printer Bluetooth atau cetak sistem | Cetak sistem (printer yang terpasang di Windows) |
+| Scan barcode | Kamera atau alat scan | Alat scan USB atau webcam |
+
+Data Android dan Windows **tidak tersinkron**. Pindahkan lewat backup lalu restore.
 
 ## Tampilan
 
@@ -56,7 +72,7 @@ Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline
 
 ## Teknologi
 
-HTML, CSS, JavaScript vanilla, Capacitor 8, plugin Android (Java), IndexedDB, html5-qrcode, qrcode.js, jsQR, Firebase Authentication dan Realtime Database (hanya untuk pemantauan).
+HTML, CSS, JavaScript vanilla, Capacitor 8 dan plugin Android (Java), Tauri 2 (Windows), IndexedDB, html5-qrcode, qrcode.js, jsQR, Firebase Authentication dan Realtime Database (hanya untuk pemantauan).
 
 ## Menjalankan untuk pengembangan
 
@@ -67,7 +83,7 @@ npm install
 python3 -m http.server -d www 8000   # buka http://localhost:8000
 ```
 
-## Build APK
+## Build Android (APK)
 
 Lewat GitHub Actions (disarankan):
 
@@ -84,6 +100,12 @@ npx cap sync android
 cd android && ./gradlew assembleRelease
 ```
 
+## Build Windows (installer)
+
+Versi Windows memakai [Tauri 2](https://tauri.app) dengan WebView2.
+
+Jalankan workflow **Buat aplikasi Windows** di GitHub Actions dan isi nomor versi yang sama dengan APK. Hasilnya `Merqivoc-Setup.exe` di halaman rilis.
+
 ## Menyiapkan pemantauan jarak jauh
 
 1. Buat proyek Firebase, aktifkan **Realtime Database** dan login **Anonim**.
@@ -98,6 +120,7 @@ Tablet toko harus menyala dengan aplikasi terbuka agar data terbaru terkirim.
 ```
 www/       aplikasi web (index.html dan modul JavaScript)
 native/    kode Android: cetak Bluetooth dan simpan berkas
+desktop/   pembungkus Windows (Tauri)
 tools/     skrip persiapan Android
 docs/      screenshot
 ```

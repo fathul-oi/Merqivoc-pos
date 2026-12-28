@@ -193,7 +193,7 @@ function settings(){view.innerHTML=`<div class="row"><button id="tp">Tampilan da
  $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,pin:undefined,pemulihan:undefined,gagal:undefined,staf:data.staf?.map(({pin,gagal,...s})=>s),sesi:undefined})],{type:'application/json'}));a.download='cadangan-kasir.json';a.click()};
  $('#im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.toko||!Array.isArray(d.produk)||!d.produk.every(p=>Array.isArray(p.foto)&&[p.beli,p.jual,p.stok].every(Number.isFinite)))throw 0;periksaCadangan(d);data={...d,pin:data.pin,pemulihan:data.pemulihan,gagal:data.gagal,staf:data.staf?.length?data.staf:d.staf?.map(({pin,gagal,...s})=>({...s,aktif:false})),sesi:data.sesi};await save();head();say('Data dipulihkan.')}catch{say('File cadangan tidak valid.')}}}
 document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
-if(!window.Capacitor&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if(!window.Capacitor&&location.protocol.startsWith('http')&&location.hostname!='tauri.localhost'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 navigator.storage?.persist?.();
 </script>
 <script src="i18n.js"></script>
