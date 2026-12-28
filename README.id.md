@@ -31,7 +31,7 @@ Di Android, izinkan pemasangan dari sumber ini. Di Windows, jika muncul SmartScr
 - Kasbon, diskon, promo, dan harga grosir bertingkat
 - Kelola produk dan stok, pindai barcode/QR, dan peringatan stok menipis
 - Cetak struk (Bluetooth atau cetak sistem di Android, cetak sistem di Windows)
-- Nomor antrian dengan tampilan layar pelanggan di perangkat yang sama
+- Nomor antrian, dengan layar pelanggan di TV atau tablet lewat Wi-Fi lokal
 - Laporan penjualan dan laba kotor, bisa diekspor ke PDF
 - PIN pemilik dan karyawan, serta cadangan data lokal
 - Tampilan bahasa Indonesia dan Inggris

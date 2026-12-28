@@ -1,6 +1,17 @@
 // Versi Windows: menampilkan folder www lewat WebView2
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod layar;
 use tauri::Manager;
+
+#[tauri::command]
+fn layar_mulai(pin: String) -> Result<Vec<String>, String> {
+    layar::mulai(pin)
+}
+
+#[tauri::command]
+fn layar_kirim(data: String) {
+    layar::isi(data)
+}
 
 fn main() {
     tauri::Builder::default()
@@ -11,6 +22,7 @@ fn main() {
                 let _ = w.set_focus();
             }
         }))
+        .invoke_handler(tauri::generate_handler![layar_mulai, layar_kirim])
         .run(tauri::generate_context!())
         .expect("aplikasi gagal dijalankan");
 }

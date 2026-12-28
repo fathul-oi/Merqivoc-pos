@@ -53,7 +53,7 @@ test('Tahap B: Panduan mencakup Asisten Qivo & Layar Antrian Toko tanpa Firebase
   const lan = read('www/lanjut.js');
   assert.match(lan, /Asisten Qivo/);
   assert.match(lan, /Wi-Fi Lokal/);
-  assert.match(lan, /Bluetooth Terkunci/);
+  assert.match(lan, /Wi-Fi Lokal/);
   assert.doesNotMatch(lan, /firebase|pemantauan jarak jauh/i);
 });
 

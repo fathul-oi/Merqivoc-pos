@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Layar Antrian</title>
+<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0F3D3E;color:#EADCC8;font-family:system-ui,sans-serif;text-align:center}strong{font-size:34vmin;line-height:1.1}div{font-size:5vmin}small{opacity:.7;font-size:3vmin}</style>
+<div id="t"></div><div>NOMOR ANTRIAN</div><strong id="n">---</strong><div id="c"></div><small id="s">Menghubungkan...</small>
+<script>const g=i=>document.getElementById(i);async function ambil(){try{const r=await fetch('data'+location.search,{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();g('t').textContent=d.toko||'';g('n').textContent=d.nomor||'---';g('c').textContent=d.nama||'';g('s').textContent=''}catch{g('s').textContent='Terputus dari kasir. Pastikan aplikasi terbuka dan PIN benar.'}setTimeout(ambil,1500)}ambil()</script>

@@ -2,7 +2,7 @@
 (() => {
   const FITUR = [
     { judul: 'Mulai transaksi di Kasir', kata: 'kasir jual transaksi bayar keranjang tunai qris', tab: 'kasir', sel: 'nav [data-t="kasir"]', info: 'Ketuk produk, lalu tekan Bayar.' },
-    { judul: 'Antrian & Layar Toko', kata: 'antrian antri layar tv wifi bluetooth panggil nomor', tab: 'antrian', sel: '#qpair', info: 'Panggil nomor & sambungkan ke layar pelanggan via Wi-Fi / Bluetooth Terkunci.' },
+    { judul: 'Antrian & Layar Toko', kata: 'antrian antri layar tv wifi panggil nomor', tab: 'antrian', sel: '#qpair', info: 'Panggil nomor & sambungkan ke layar pelanggan via Wi-Fi.' },
     { judul: 'Tambah / edit Produk', kata: 'produk barang harga stok foto kategori diskon', tab: 'produk', sel: 'nav [data-t="produk"]', info: 'Kelola daftar menu, stok, dan harga jual.' },
     { judul: 'Catat & lunasi Kasbon', kata: 'kasbon hutang piutang pelanggan belum lunas riwayat', tab: 'riwayat', sel: 'nav [data-t="riwayat"]', info: 'Buka Riwayat untuk cek transaksi kasbon & pelunasan.' },
     { judul: 'Lihat Laporan & Laba', kata: 'laporan omzet penjualan untung laba grafik', tab: 'laporan', sel: 'nav [data-t="laporan"]', info: 'Pantau omzet harian, transaksi, dan keuntungan kotor.' },
@@ -15,7 +15,7 @@
   const TOUR = [
     { judul: 'Halo! Aku Qivo', teks: 'Aku bantu kamu cepat paham Merqivoc Cashier — 100% offline tanpa ribet. Yuk lihat 3 menu utama!', sel: 'nav [data-t="beranda"]', img: 'assets/qivo-wave.png' },
     { judul: 'Kasir Cepat', teks: 'Ketuk Kasir untuk pilih menu, scan barcode, dan terima pembayaran tunai, QRIS, atau kasbon.', sel: 'nav [data-t="kasir"]', img: 'assets/qivo-point.png' },
-    { judul: 'Antrian & Layar Toko', teks: 'Di sini kamu bisa panggil nomor dan sambungkan ke TV/tablet toko pakai Wi-Fi Lokal atau Bluetooth Terkunci.', sel: 'nav [data-t="antrian"]', img: 'assets/qivo-point.png' },
+    { judul: 'Antrian & Layar Toko', teks: 'Di sini kamu bisa panggil nomor dan sambungkan ke TV/tablet toko pakai Wi-Fi atau hotspot yang sama.', sel: 'nav [data-t="antrian"]', img: 'assets/qivo-point.png' },
     { judul: 'Butuh bantuan kapan saja?', teks: 'Ketuk gelembung kecilku di pojok bawah untuk cari fitur. Bisa dimatikan kapan saja di Pengaturan → Asisten Qivo.', sel: '#qivo-fab', img: 'assets/qivo-wave.png' }
   ];
 

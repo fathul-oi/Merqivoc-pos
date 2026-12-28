@@ -31,7 +31,7 @@ On Android, allow installation from this source. On Windows, if SmartScreen appe
 - Store credit (*kasbon*), discounts, promotions, and tiered wholesale pricing
 - Product and stock management, barcode/QR scanning, and low-stock alerts
 - Receipt printing (Bluetooth or system print on Android, system print on Windows)
-- Queue numbers with a customer display view on the same device
+- Queue numbers, with a customer display on a TV or tablet over local Wi-Fi
 - Sales and gross profit reports with PDF export
 - Owner and staff PINs, plus local backup and restore
 - Indonesian and English interface

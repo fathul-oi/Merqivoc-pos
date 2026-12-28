@@ -67,6 +67,34 @@ public class MerqivocPlugin extends Plugin {
         }).start();
     }
 
+    private LayarServer layar;
+
+    @PluginMethod
+    public void layarMulai(PluginCall call) {
+        try {
+            if (layar == null) {
+                try (java.io.InputStream in = getContext().getAssets().open("public/layar.html")) {
+                    java.util.Scanner sc = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A");
+                    layar = new LayarServer(sc.next());
+                }
+            }
+            int port = layar.mulai(call.getString("pin", ""));
+            JSArray list = new JSArray();
+            for (String ip : LayarServer.alamat()) list.put("http://" + ip + ":" + port);
+            JSObject hasil = new JSObject();
+            hasil.put("alamat", list);
+            call.resolve(hasil);
+        } catch (Exception e) {
+            call.reject("Layar toko tidak bisa dinyalakan. Coba tutup lalu buka lagi aplikasi.");
+        }
+    }
+
+    @PluginMethod
+    public void layarKirim(PluginCall call) {
+        if (layar != null) layar.isi(call.getString("data", "{}"));
+        call.resolve();
+    }
+
     @PluginMethod
     public void simpan(PluginCall call) {
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);

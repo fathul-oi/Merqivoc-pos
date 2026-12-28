@@ -64,7 +64,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(prefers-reduced-motion:reduce){.q-besar strong.baru{animation:none}}
 </style>`);
 
-// --- Koneksi Layar Toko (Offline-First: Wi-Fi Lokal / Bluetooth Terkunci) ---
+// --- Koneksi Layar Toko (server lokal di jaringan Wi-Fi) ---
 const kanalLayar = typeof BroadcastChannel != 'undefined' ? new BroadcastChannel('merqivoc-antrian-lokal') : null;
 if (kanalLayar) {
   kanalLayar.onmessage = e => {
@@ -92,96 +92,65 @@ ubah = async (id, ke) => {
   kanalLayar?.postMessage({ tipe: 'segar', waktu: Date.now() });
 };
 
-function bukaPairingLayar() {
+// Jembatan ke server layar di aplikasi Android atau Windows (tidak ada di browser)
+const serverLayar = () => {
+  const P = window.Capacitor?.isNativePlatform?.() && Capacitor.Plugins?.Merqivoc;
+  if (P) return { mulai: async pin => (await P.layarMulai({ pin })).alamat, kirim: data => P.layarKirim({ data }) };
+  const T = window.__TAURI_INTERNALS__;
+  if (T) return { mulai: pin => T.invoke('layar_mulai', { pin }), kirim: data => T.invoke('layar_kirim', { data }) };
+  return null;
+};
+const keadaanLayar = () => {
+  const hari = new Date().toDateString();
+  const t = (data.trx || []).filter(x => x.antri && x.dipanggil && new Date(x.waktu).toDateString() == hari)
+    .sort((a, b) => a.dipanggil - b.dipanggil).at(-1);
+  return JSON.stringify({ toko: data.toko.nama || '', nomor: t ? String(t.antri).padStart(3, '0') : '', nama: t && atur().nama ? t.pelanggan || '' : '' });
+};
+let jedaLayar;
+async function nyalakanLayar() {
+  const srv = serverLayar();
+  const alamat = await srv.mulai(pinLayarAktif());
+  clearInterval(jedaLayar);
+  const kirim = () => srv.kirim(keadaanLayar());
+  await kirim();
+  jedaLayar = setInterval(kirim, 1000);
+  return alamat;
+}
+
+async function bukaPairingLayar() {
   $('#qpair-modal')?.remove();
-  const s = atur();
   const pin = pinLayarAktif();
-  const mode = s.modeLayar || 'wifi';
-  const statusTerkunci = s.namaLayar ? `Terhubung: ${s.namaLayar}` : (mode === 'bt' ? 'Bluetooth Terkunci (siap disambungkan)' : 'Wi-Fi Lokal siap dipindai');
   const m = document.createElement('div');
   m.id = 'qpair-modal';
-  m.innerHTML = `
-    <div class="qpair-box" role="dialog" aria-label="Hubungkan Layar Toko">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <h2 style="margin:0">Hubungkan Layar Toko</h2>
-        <button type="button" class="alt" id="qp-tutup" style="min-height:38px;padding:6px 12px">Tutup</button>
-      </div>
-      <small style="color:var(--mut);display:block;margin-top:4px">100% lokal &amp; offline tanpa Firebase. Pelanggan cukup melihat TV/tablet khusus tanpa Anda membalik HP kasir.</small>
-      <div class="qpair-grid">
-        <div class="qpair-opt ${mode === 'wifi' ? 'aktif' : ''}" id="qp-wifi">
-          <b>Wi-Fi Lokal / Hotspot</b>
-          <small>Sambungkan TV/tablet di jaringan Wi-Fi atau hotspot yang sama.</small>
-          <div class="qpair-qr" id="qp-qr"></div>
-          <small style="text-align:center">PIN Sesi Layar</small>
-          <div class="qpair-pin" id="qp-pin">${pin.slice(0,3)}-${pin.slice(3)}</div>
-          <button type="button" class="alt" id="qp-mode-wifi">${mode === 'wifi' ? 'Aktif (Wi-Fi Lokal)' : 'Pilih Wi-Fi Lokal'}</button>
-        </div>
-        <div class="qpair-opt ${mode === 'bt' ? 'aktif' : ''}" id="qp-bt">
-          <b>Bluetooth Terkunci</b>
-          <small>Hanya menerima layar toko yang sudah disandingkan &amp; memakai PIN kunci sesi agar aman dari perangkat sekitar.</small>
-          <label for="qp-nama" style="margin:4px 0 0;font-size:13px">Nama Layar Toko</label>
-          <input id="qp-nama" value="${esc(s.namaLayar || '')}" placeholder="Contoh: TV Kasir Depan">
-          <button type="button" class="alt" id="qp-bt-pilih">Pilih perangkat Bluetooth</button>
-          <button type="button" class="alt" id="qp-mode-bt">${mode === 'bt' ? 'Aktif (Bluetooth Terkunci)' : 'Pilih Bluetooth Terkunci'}</button>
-        </div>
-      </div>
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <button type="button" class="alt" id="qp-acak">Acak PIN baru</button>
-        <button type="button" id="qp-buka-layar" style="background:#E06D2B;color:#fff">Buka Layar Pelanggan</button>
-      </div>
-      <small id="qp-info" style="display:block;margin-top:10px;color:var(--mut)">${esc(statusTerkunci)}</small>
-    </div>`;
+  m.innerHTML = `<div class="qpair-box" role="dialog" aria-label="Hubungkan Layar Toko">
+    <h2 style="margin:0">Hubungkan Layar Toko</h2>
+    <p>Sambungkan TV atau tablet ke Wi-Fi/hotspot yang sama, lalu buka alamat ini di browsernya.</p>
+    <div class="qpair-qr" id="qp-qr"></div><div id="qp-info">Menyalakan...</div>
+    <div class="row"><button type="button" class="alt" id="qp-acak">Acak PIN baru</button><button type="button" id="qp-buka-layar">Buka di perangkat ini</button><button type="button" class="alt" id="qp-tutup">Tutup</button></div></div>`;
   document.body.append(m);
   window.qivoSegar?.();
-
-  // Gambar QR kode pairing lokal (tanpa URL/kredensial cloud)
-  try {
-    const payload = JSON.stringify({ app: 'merqivoc-layar', v: 1, mode: 'wifi', pin });
-    if (window.QRCode) new QRCode(m.querySelector('#qp-qr'), { text: payload, width: 132, height: 132 });
-    else m.querySelector('#qp-qr').textContent = 'PIN: ' + pin;
-  } catch {
-    m.querySelector('#qp-qr').textContent = 'PIN: ' + pin;
-  }
-
-  m.querySelector('#qp-tutup').onclick = () => { m.remove(); window.qivoSegar?.(); panel(); };
-  m.onclick = e => { if (e.target === m) { m.remove(); window.qivoSegar?.(); panel(); } };
+  const tutup = () => { m.remove(); window.qivoSegar?.(); };
+  m.querySelector('#qp-tutup').onclick = tutup;
   m.querySelector('#qp-acak').onclick = async () => { await putarPinLayar(); bukaPairingLayar(); };
-  m.querySelector('#qp-mode-wifi').onclick = async () => { s.modeLayar = 'wifi'; await save(); bukaPairingLayar(); };
-  m.querySelector('#qp-mode-bt').onclick = async () => { s.modeLayar = 'bt'; s.namaLayar = m.querySelector('#qp-nama').value.trim(); await save(); bukaPairingLayar(); };
-  m.querySelector('#qp-buka-layar').onclick = () => { m.remove(); layar(); window.qivoSegar?.(); };
-  m.querySelector('#qp-bt-pilih').onclick = async () => {
-    const info = m.querySelector('#qp-info');
-    if (window.Capacitor?.isNativePlatform?.() && Capacitor.Plugins?.Merqivoc?.daftar) {
-      try {
-        const { perangkat } = await Capacitor.Plugins.Merqivoc.daftar();
-        info.textContent = perangkat?.length
-          ? 'Perangkat tersanding: ' + perangkat.map(x => x.nama).join(', ') + '. Pilih nama di kolom atas lalu simpan.'
-          : 'Belum ada perangkat Bluetooth tersanding di pengaturan HP.';
-      } catch (e) {
-        info.textContent = e.message || 'Gagal membaca perangkat Bluetooth.';
-      }
-    } else {
-      info.textContent = 'Mode browser: Bluetooth Terkunci aktif saat dijalankan sebagai APK Android. Untuk sementara pakai Wi-Fi Lokal / tab layar kedua.';
-    }
-  };
+  m.querySelector('#qp-buka-layar').onclick = () => { tutup(); layar(); };
+  const info = m.querySelector('#qp-info');
+  if (!serverLayar()) { info.textContent = 'Menyambung ke perangkat lain hanya bisa di aplikasi Android atau Windows.'; return; }
+  try {
+    const url = (await nyalakanLayar()).map(a => a + '/?k=' + pin);
+    if (!url.length) { info.textContent = 'Belum tersambung ke Wi-Fi atau hotspot.'; return; }
+    info.innerHTML = url.map(u => `<p><b>${esc(u)}</b></p>`).join('');
+    if (window.QRCode) new QRCode(m.querySelector('#qp-qr'), { text: url[0], width: 160, height: 160 });
+  } catch (e) {
+    info.textContent = 'Layar toko tidak bisa dinyalakan: ' + (e.message || e);
+  }
 }
 
 // Perluas panel() dengan status & tombol Hubungkan Layar Toko
 const _panelAsli = panel;
 panel = () => {
   _panelAsli();
-  const s = atur();
-  const terpasang = !!s.namaLayar;
-  const label = s.modeLayar === 'bt'
-    ? (terpasang ? `Bluetooth Terkunci • ${s.namaLayar}` : 'Bluetooth Terkunci (belum dipilih)')
-    : 'Wi-Fi Lokal • PIN siap';
   const btnLayar = view.querySelector('#ql');
   if (btnLayar) {
-    const pill = document.createElement('div');
-    pill.className = 'q-status-pill' + (terpasang ? '' : ' off');
-    pill.innerHTML = `<span class="q-dot"></span><span>${esc(label)}</span>`;
-    view.querySelector('h2')?.after(pill);
-
     const bPair = document.createElement('button');
     bPair.id = 'qpair';
     bPair.className = 'alt';
