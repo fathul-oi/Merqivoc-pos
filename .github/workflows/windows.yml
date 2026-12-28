@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       versi:
-        description: Nomor versi, samakan dengan APK, misalnya 1.0.0
+        description: Nomor versi Windows (terpisah dari Android), misalnya 1.0.0
         required: true
 permissions:
   contents: write
@@ -34,7 +34,9 @@ jobs:
         with:
           name: Merqivoc-Windows
           path: Merqivoc-Setup.exe
-      - name: Lampirkan ke rilis
+      - name: Terbitkan rilis Windows
         run: |
-          gh release view "v$VERSI" || gh release create "v$VERSI" --title "Merqivoc Cashier v$VERSI" --notes-file CATATAN.md --latest=false
-          gh release upload "v$VERSI" Merqivoc-Setup.exe --clobber
+          gh release create "windows-v$VERSI" Merqivoc-Setup.exe --title "Merqivoc Cashier Windows v$VERSI" --notes-file CATATAN.md --latest=false
+          gh release view "windows-latest" || gh release create "windows-latest" --title "Merqivoc Cashier Windows (Terbaru)" --notes "Unduhan installer Windows terbaru (v$VERSI)." --latest=false
+          gh release edit "windows-latest" --notes "Unduhan installer Windows terbaru (v$VERSI)."
+          gh release upload "windows-latest" Merqivoc-Setup.exe --clobber

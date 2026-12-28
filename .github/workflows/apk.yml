@@ -42,5 +42,9 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           $BT/zipalign -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk rata.apk
           $BT/apksigner sign --ks "$RUNNER_TEMP/merqivoc.p12" --ks-pass env:SANDI --out MERQIVOC.apk rata.apk
-      - name: Terbitkan rilis
-        run: gh release create "v$VERSI" MERQIVOC.apk --title "Merqivoc Cashier v$VERSI" --notes-file CATATAN.md
+      - name: Terbitkan rilis Android
+        run: |
+          gh release create "android-v$VERSI" MERQIVOC.apk --title "Merqivoc Cashier Android v$VERSI" --notes-file CATATAN.md --latest=false
+          gh release view "android-latest" || gh release create "android-latest" --title "Merqivoc Cashier Android (Terbaru)" --notes "Unduhan APK Android terbaru (v$VERSI)." --latest=false
+          gh release edit "android-latest" --notes "Unduhan APK Android terbaru (v$VERSI)."
+          gh release upload "android-latest" MERQIVOC.apk --clobber
