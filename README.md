@@ -3,7 +3,7 @@
 <h3 align="center">Aplikasi kasir Android dan Windows untuk toko, kafe, dan warung</h3>
 <p align="center"><i>Smart Business, Made Easy.</i></p>
 
-Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline**: penjualan, stok, dan laporan berjalan di perangkat tanpa akun dan tanpa internet. Internet hanya dipakai untuk memeriksa pembaruan dan pemantauan jarak jauh (opsional).
+Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline**: penjualan, stok, dan laporan berjalan di perangkat tanpa akun dan tanpa internet. Internet hanya dipakai secara opsional untuk memeriksa pembaruan aplikasi.
 
 ## Unduh
 
@@ -57,8 +57,6 @@ Data Android dan Windows **tidak tersinkron**. Pindahkan lewat backup lalu resto
 - Peran pemilik, admin, dan kasir dengan PIN, shift, serta kinerja karyawan
 - Denah meja (persegi, persegi panjang, lingkaran) dan reservasi, bisa dimatikan
 
-### Pemantauan jarak jauh (opsional)
-- Pantau penjualan, stok, kasbon, dan shift dari HP pemilik
 - Pairing dengan kode yang berlaku 5 menit; data dikirim terenkripsi
 
 ### Lainnya
@@ -72,7 +70,7 @@ Data Android dan Windows **tidak tersinkron**. Pindahkan lewat backup lalu resto
 
 ## Teknologi
 
-HTML, CSS, JavaScript vanilla, Capacitor 8 dan plugin Android (Java), Tauri 2 (Windows), IndexedDB, html5-qrcode, qrcode.js, jsQR, Firebase Authentication dan Realtime Database (hanya untuk pemantauan).
+HTML, CSS, JavaScript vanilla, Capacitor 8 dan plugin Android (Java), Tauri 2 (Windows), IndexedDB, html5-qrcode, qrcode.js, jsQR.
 
 ## Menjalankan untuk pengembangan
 
@@ -106,15 +104,6 @@ Versi Windows memakai [Tauri 2](https://tauri.app) dengan WebView2.
 
 Jalankan workflow **Buat aplikasi Windows** di GitHub Actions dan isi nomor versi yang sama dengan APK. Hasilnya `Merqivoc-Setup.exe` di halaman rilis.
 
-## Menyiapkan pemantauan jarak jauh
-
-1. Buat proyek Firebase, aktifkan **Realtime Database** dan login **Anonim**.
-2. Tempel isi `database.rules.json` ke tab **Rules**, lalu **Publish**.
-3. Jika memakai proyek sendiri, ganti `key` dan `db` di `www/pantau.js`.
-4. Di kedua perangkat: Pengaturan → Pemantauan jarak jauh → aktifkan, lalu pasangkan dengan kode.
-
-Tablet toko harus menyala dengan aplikasi terbuka agar data terbaru terkirim.
-
 ## Struktur proyek
 
 ```
@@ -144,7 +133,6 @@ Modul dimuat sebagai script biasa dan modul yang belakangan memperluas fungsi se
 
 - Kamera tidak terbuka: izinkan akses kamera.
 - Printer tidak muncul: pasangkan dulu di Bluetooth Android.
-- "Gagal masuk ke server (400)": aktifkan login Anonim di Firebase.
 - "Server menolak (401)": pasang aturan database.
 
 ## Kontribusi

@@ -1,0 +1,443 @@
+/* Merqivoc Cashier v1.1.0 — Desain Ulang Versi A (Deep Teal + Warm Cream + Terracotta) */
+:root {
+  --pri: #0F3D3E;
+  --pri-soft: #1B5A5C;
+  --aks: #E06D2B;
+  --ok: #1E8E5A;
+  --warn: #D97706;
+  --bad: #C0392B;
+  --bg: #F6F2EB;
+  --card: #FFFFFF;
+  --ink: #0F3D3E;
+  --mut: #4B6B6C;
+  --line: rgba(15, 61, 62, 0.12);
+  --shadow: 0 4px 18px rgba(15, 61, 62, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 61, 62, 0.14);
+  --on: #F6F2EB;
+  --onsec: #FFFFFF;
+  --acc: #0F3D3E;
+  --radius-card: 20px;
+  --radius-btn: 14px;
+}
+
+:root[data-mode=dark] {
+  --bg: #081F20;
+  --card: #103233;
+  --ink: #F6F2EB;
+  --mut: #9BC0C2;
+  --line: rgba(246, 242, 235, 0.12);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --pri: #1C6668;
+  --aks: #EB8142;
+  --ok: #2EB875;
+  --bad: #E0675B;
+  --acc: #F6F2EB;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(15, 61, 62, 0.05);
+}
+
+main {
+  max-width: 780px;
+}
+
+.kartu, .item, .stat {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+button {
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  min-height: 46px;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid var(--aks);
+  outline-offset: 2px;
+}
+
+button.alt {
+  background: color-mix(in srgb, var(--pri) 9%, var(--card));
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button.del {
+  background: color-mix(in srgb, var(--bad) 12%, var(--card));
+  color: var(--bad);
+  border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent);
+}
+
+.q-utama {
+  background: var(--aks) !important;
+  color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(224, 109, 43, 0.28);
+}
+
+.q-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ok) 14%, var(--card));
+  color: var(--ok);
+  border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+  margin-bottom: 12px;
+}
+
+.q-status-pill.off {
+  background: color-mix(in srgb, var(--pri) 8%, var(--card));
+  color: var(--mut);
+  border-color: var(--line);
+}
+
+.q-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+input, select {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+/* Kategori Pengaturan ramah pemula */
+.kategori {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  padding: 14px 40px 14px 16px !important;
+  margin: 0 0 10px !important;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(15, 61, 62, 0.05);
+}
+.kategori::after {
+  content: '›';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.kategori small {
+  color: var(--mut);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Pair Modal (Koneksi Layar Toko) */
+#qpair-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 28, 29, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.qpair-box {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+}
+.qpair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.qpair-opt {
+  background: color-mix(in srgb, var(--pri) 4%, var(--card));
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.qpair-opt.aktif {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 6%, var(--card));
+}
+.qpair-pin {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-align: center;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.qpair-qr {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+/* Layar Antrian Pelanggan Versi A (Landscape Dark Deep Teal) */
+#layar {
+  background: radial-gradient(circle at 30% 45%, #175759 0%, #0F3D3E 52%, #081E1F 100%) !important;
+  color: #F6F2EB !important;
+}
+#layar .q-besar {
+  background: rgba(246, 242, 235, 0.08) !important;
+  border: 1px solid rgba(246, 242, 235, 0.22) !important;
+}
+#layar .q-besar strong {
+  color: #F6F2EB;
+  text-shadow: 0 8px 36px rgba(224, 109, 43, 0.28);
+}
+#layar .q-bawah > div:last-child b {
+  color: #5CE09B;
+}
+
+/* Asisten Qivo */
+#qivo-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 35;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  min-height: 0;
+  border-radius: 50%;
+  background: #F6F2EB;
+  border: 3px solid #0F3D3E;
+  box-shadow: 0 8px 22px rgba(15, 61, 62, 0.28);
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#qivo-fab:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+#qivo-fab img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+#qivo-fab .qv-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E06D2B;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+@media (min-width: 760px) {
+  #qivo-fab {
+    bottom: 24px;
+    right: 24px;
+  }
+}
+
+/* Qivo search sheet (animasi menunjuk & berkedip) */
+#qivo-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(8, 28, 29, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+.qv-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 16px 18px 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  position: relative;
+  margin-top: 72px;
+  animation: qvUp 0.26s cubic-bezier(.2,.9,.2,1);
+}
+.qv-point-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -108px;
+  margin-bottom: -14px;
+  pointer-events: none;
+}
+.qv-point-img {
+  width: 185px;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(15, 61, 62, 0.16));
+  animation: qvBob 2.1s ease-in-out infinite;
+}
+.qv-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #0F3D3E;
+  border-radius: 999px;
+  padding: 4px 14px 4px 6px;
+  background: #FFFFFF;
+  color: #0F3D3E;
+  margin-bottom: 12px;
+}
+.qv-search-pill .qv-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1B7A72;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+}
+.qv-search-pill input {
+  border: 0 !important;
+  min-height: 38px !important;
+  padding: 4px 6px !important;
+  background: transparent !important;
+  color: #0F3D3E !important;
+  font-weight: 600;
+  outline: none;
+}
+.qv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.qv-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pri) 8%, var(--card));
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.qv-list button {
+  width: 100%;
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 8px;
+  background: color-mix(in srgb, var(--pri) 5%, var(--card));
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Tour Qivo */
+#qivo-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: rgba(8, 28, 29, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.qv-tour-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  animation: qvUp 0.25s ease;
+}
+.qv-tour-card img {
+  width: 136px;
+  height: 136px;
+  object-fit: contain;
+  border-radius: 24px;
+  background: #F6F2EB;
+  padding: 6px;
+  margin-bottom: 10px;
+  animation: qvBob 2.4s ease-in-out infinite;
+}
+.qv-spotlight {
+  position: relative !important;
+  z-index: 76 !important;
+  box-shadow: 0 0 0 4px #E06D2B, 0 0 0 10px rgba(224, 109, 43, 0.35) !important;
+  animation: qvPulse 1.1s ease-in-out infinite !important;
+}
+
+@keyframes qvUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes qvBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes qvPulse {
+  0%, 100% { box-shadow: 0 0 0 4px #E06D2B, 0 0 0 8px rgba(224, 109, 43, 0.28); }
+  50% { box-shadow: 0 0 0 4px #E06D2B, 0 0 0 14px rgba(224, 109, 43, 0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qv-point-img, .qv-tour-card img, .qv-spotlight, .qv-card {
+    animation: none !important;
+  }
+}

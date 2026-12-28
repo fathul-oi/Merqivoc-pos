@@ -53,7 +53,8 @@ nav [data-t][aria-current]{color:var(--acc);background:color-mix(in srgb,var(--p
 @media(min-width:760px){nav{transform:none;visibility:visible}#burger,#tutup,body.laci #tirai{display:none}#ciutkan{display:flex}header,main{margin-left:260px}main{max-width:1000px;padding:16px 24px}.stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 body.ciut nav{width:72px}body.ciut header,body.ciut main{margin-left:72px}body.ciut nav span,body.ciut nav .grup,body.ciut .profil small,body.ciut .merek b{display:none}body.ciut .merek{padding:0 0 8px;justify-content:center}body.ciut nav [data-t],body.ciut #ciutkan{justify-content:center;padding:0}body.ciut .profil{padding:8px 0 0}}
 #balik{background:none;color:var(--ink);font-size:28px;padding:0 6px}#balik[hidden]{display:none}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.denah{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.denah button{min-height:110px;color:#EADCC8;display:flex;flex-direction:column;justify-content:center;align-items:center}.denah small{color:#EADCC8}
-</style></head><body><div id="splash"></div>
+</style><link rel="stylesheet" href="versi-a.css">
+</head><body><div id="splash"></div>
 <header><button type="button" id="balik" aria-label="Kembali" hidden>‹</button><button type="button" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button><img src="icon-192.png" alt="Merqivoc"><div><h1>Merqivoc Cashier</h1><small id="nama"></small></div></header>
 <main><div id="msg" role="status"></div><div id="view"></div></main>
 <div id="tmp" hidden></div>
@@ -205,7 +206,6 @@ navigator.storage?.persist?.();
 <script src="v2.js"></script>
 <script src="ux.js"></script>
 <script src="fase3.js"></script>
-<script src="pantau.js"></script>
 <script src="antrian.js"></script>
 <script src="tema.js"></script>
 <script src="palet.js"></script>
@@ -213,4 +213,5 @@ navigator.storage?.persist?.();
 <script src="kembali.js"></script><script src="native.js"></script>
 <script src="versi.js"></script>
 <script src="update.js"></script>
+<script src="qivo.js"></script>
 </body></html>

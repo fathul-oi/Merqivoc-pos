@@ -1,1 +1,1 @@
-window.VERSI='';window.REPO='';
+window.VERSI='1.1.0';window.REPO='';

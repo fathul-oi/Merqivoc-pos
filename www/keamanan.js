@@ -1,8 +1,9 @@
+function samaAman(a,b){if(typeof a!='string'||typeof b!='string'||a.length!=b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
 // PIN MERQIVOC: PBKDF2 + salt, jeda bertahap, keypad. Hash SHA-256 lama dimigrasi saat login berhasil.
 const b64=u=>btoa(String.fromCharCode(...u)),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function turunan(pin,salt,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,256)))}
 async function buatRekaman(pin){const salt=crypto.getRandomValues(new Uint8Array(16)),it=310000;return{v:2,it,len:pin.length,salt:b64(salt),hash:await turunan(pin,salt,it)}}
-async function cocok(pin){const r=data.pin;return typeof r=='string'?await hash(pin)===r:await turunan(pin,unb(r.salt),r.it)===r.hash}
+async function cocok(pin){const r=data.pin;return typeof r=='string'?samaAman(await hash(pin),r):samaAman(await turunan(pin,unb(r.salt),r.it),r.hash)}
 function layar(isi){let k=$('#kunci');if(!k){k=document.createElement('div');k.id='kunci';document.body.append(k)}k.innerHTML=isi;document.querySelectorAll('header,main,nav').forEach(e=>e.inert=true);return k}
 function tutupLayar(){$('#kunci')?.remove();document.onkeydown=null;document.querySelectorAll('header,main,nav').forEach(e=>e.inert=false)}
 // Mengembalikan PIN yang diketik, atau null jika tombol kembali ditekan
@@ -32,7 +33,11 @@ async function kodeBaru(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',kode=[...cr
 function tampilKode(kode){layar(`<div class="pin"><h2>Catat kode pemulihan</h2><p>Dipakai jika lupa PIN. Hanya tampil sekali.</p><h2>${kode}</h2><button class="lanjut">Sudah saya catat</button></div>`).querySelector('button').onclick=tutupLayar}
 function lupaPin(){const box=$('#kunci .pin');if(!box||!data.pemulihan)return;const b=document.createElement('button');b.className='balik';b.textContent='Lupa PIN?';box.append(b);
  b.onclick=()=>{document.onkeydown=null;box.innerHTML='<h2>Kode pemulihan</h2><input aria-label="Kode pemulihan" autocapitalize="characters"><p class="salah"></p><button class="lanjut">Matikan PIN</button><button class="alt lanjut">Batal</button>';const [ya,batal]=box.querySelectorAll('button');batal.onclick=()=>location.reload();
- ya.onclick=async()=>{const r=data.pemulihan;if(await turunan(box.querySelector('input').value.trim().toUpperCase(),unb(r.salt),r.it)!==r.hash)return box.querySelector('.salah').textContent='Kode salah.';delete data.pin;delete data.gagal;delete data.pemulihan;await save();location.reload()}}}
+ ya.onclick=async()=>{const sErr=box.querySelector('.salah'),jeda=data.gagal?.sampai||0;if(jeda>Date.now()){const d=Math.ceil((jeda-Date.now())/1000);sErr.textContent=`Terlalu banyak percobaan. Coba lagi dalam ${d} detik.`;return}
+ const r=data.pemulihan,n=(data.gagal?.n||0)+1;data.gagal={n,sampai:n<3?0:Date.now()+[5,15,30,60,300][Math.min(n-3,4)]*1000};
+ try{await save()}catch{}
+ if(!samaAman(await turunan(box.querySelector('input').value.trim().toUpperCase(),unb(r.salt),r.it),r.hash)){sErr.textContent=data.gagal.sampai?`Kode salah. Tunggu ${Math.ceil((data.gagal.sampai-Date.now())/1000)} detik.`:'Kode salah.';return}
+ delete data.pin;delete data.gagal;delete data.pemulihan;await save();location.reload()}}}
 async function aktifkanPin(){const p=await pinBaru('Buat PIN','Buat PIN 4 sampai 6 angka.','Konfirmasi PIN','Masukkan sekali lagi.',true);if(p===null)return settings();
  data.pin=await buatRekaman(p);const kode=await kodeBaru();await save();tandai();settings();tampilKode(kode)}
 async function matikanPin(){if(await verifikasi('Matikan PIN','Masukkan PIN saat ini.',true)){delete data.pin;delete data.gagal;delete data.pemulihan;await save()}settings()}

@@ -1,6 +1,6 @@
 // Pengaturan per kategori dan Panduan Pengguna
 (()=>{
-const KAT={toko:['Toko & Profil','Nama, alamat, telepon, pemilik, dan QRIS'],kasir:['Kasir & Fitur','Model kasir, meja, dan mata uang'],perangkat:['Perangkat & Printer','Tes cetak struk'],tampilan:['Tampilan & Bahasa','Mode terang/gelap, warna, bahasa'],karyawan:['Karyawan & Akses','Data karyawan, hak akses, PIN'],data:['Data & Backup','Cadangkan dan pulihkan data'],keamanan:['Keamanan','PIN dan pemulihan'],pantau:['Pemantauan jarak jauh','Pantau toko dari HP lain'],info:['Informasi Aplikasi','Versi, pembaruan, lisensi']};
+const KAT={toko:['Toko & Profil','Nama, alamat, telepon, pemilik, dan QRIS'],kasir:['Kasir & Fitur','Model kasir, meja, dan mata uang'],perangkat:['Perangkat & Printer','Tes cetak struk'],tampilan:['Tampilan & Bahasa','Mode terang/gelap, warna, bahasa'],karyawan:['Karyawan & Akses','Data karyawan, hak akses, PIN'],data:['Data & Backup','Cadangkan dan pulihkan data'],keamanan:['Keamanan','PIN dan pemulihan'],layar:['Layar Antrian Toko','Wi-Fi Lokal & Bluetooth Terkunci'],qivo:['Asisten Qivo','Panduan awal & gelembung bantuan'],info:['Informasi Aplikasi','Versi, pembaruan, lisensi']};
 let buka='';
 const settingsL=settings;settings=()=>{settingsL();const bar=view.querySelector('.ubin.tab');if(!bar)return;bar.classList.add('sembunyi');
  let grup='Umum';const isi=[];
@@ -10,10 +10,15 @@ const settingsL=settings;settings=()=>{settingsL();const bar=view.querySelector(
  kartu('perangkat','<h2>Printer struk</h2><p>Nyalakan printer Bluetooth dan pasangkan di pengaturan Android, lalu coba cetak. Pilih cara 1 atau 2 sesuai printer Anda.</p><button type="button">Tes cetak</button><div></div>').querySelector('button').onclick=e=>printPanel(kertas([[data.toko.nama||BRAND.nama,'',1,1],['TES CETAK','',1,2],['-'],[new Date().toLocaleString(BRAND.locale),'',1],['Lebar kertas','58 mm']]),e.target.nextElementSibling);
  kartu('tampilan','<h2>Warna dan mode</h2><button type="button">Atur tampilan</button>').querySelector('button').onclick=()=>tampilan();
  kartu('karyawan','<h2>Karyawan</h2><p>Tambah karyawan, atur izin, dan PIN.</p><button type="button">Kelola karyawan</button>').querySelector('button').onclick=()=>show('karyawan');
+ const kl=kartu('layar','<h2>Koneksi Layar Antrian Toko</h2><p>Sambungkan HP/tablet kasir ke TV atau tablet pelanggan lewat Wi-Fi Lokal atau Bluetooth Terkunci — 100% offline tanpa Firebase.</p><button type="button">Buka pengaturan layar toko</button>');
+ kl.querySelector('button').onclick=()=>{show('antrian');setTimeout(()=>document.querySelector('#qpair')?.click(),60)};
+ const kq=kartu('qivo',`<div style="display:flex;gap:12px;align-items:center"><img src="assets/qivo-wave.png" alt="Qivo" style="width:64px;height:64px;border-radius:16px;background:#F6F2EB;object-fit:contain"><div><h2 style="margin:0">Asisten Qivo</h2><small>Panduan awal & gelembung pencarian fitur offline.</small></div></div><label class="item" style="margin-top:12px"><input type="checkbox" id="qv_on" ${(data.qivo?.aktif!==false)?'checked':''}><div>Tampilkan gelembung Qivo</div></label><button type="button" class="alt" id="qv_tour">Ulangi Tour Pertama Kali</button>`);
+ kq.querySelector('#qv_on').onchange=async e=>{data.qivo={...(data.qivo||{}),aktif:e.target.checked};await save();window.qivoSegar?.();say(e.target.checked?'Asisten Qivo diaktifkan.':'Asisten Qivo disembunyikan.')};
+ kq.querySelector('#qv_tour').onclick=()=>{data.qivo={...(data.qivo||{}),aktif:true,turSelesai:false};save().then(()=>{window.qivoSegar?.();window.qivoMulaiTour?.()})};
  const k=kartu('toko',`<h2>Kontak</h2><label for="tl">Nomor telepon</label><input id="tl" type="tel" value="${esc(data.toko.telp||'')}"><label for="pm">Nama pemilik</label><input id="pm" value="${esc(data.toko.pemilik||'')}"><button type="button">Simpan kontak</button>`);
  k.querySelector('button').onclick=async()=>{data.toko.telp=$('#tl').value.trim();data.toko.pemilik=$('#pm').value.trim();await save();say('Kontak tersimpan.')};
  const menu=document.createElement('div');view.prepend(menu);
- const pilih=id=>{if(id=='pantau')return bar.lastElementChild.click();buka=id;isi.forEach(el=>el.classList.toggle('sembunyi',el.dataset.kat!=id));
+ const pilih=id=>{buka=id;isi.forEach(el=>el.classList.toggle('sembunyi',el.dataset.kat!=id));
   menu.innerHTML=id?`<button type="button" class="alt">← Pengaturan</button><h2>${KAT[id][0]}</h2>`:'<h2>Pengaturan</h2>'+Object.entries(KAT).map(([i,[n,d]])=>`<button type="button" class="kategori" data-k="${i}"><b>${n}</b><small>${d}</small></button>`).join('');
   menu.querySelectorAll('button').forEach(b=>b.onclick=()=>pilih(b.dataset.k||''))};
  pilih(buka)};
