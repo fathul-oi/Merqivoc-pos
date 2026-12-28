@@ -1,146 +1,87 @@
-<p align="center"><img src="www/logo.png" alt="Merqivoc" width="360"></p>
+&lt;p align=&quot;center&quot;&gt;&lt;img src=&quot;www/logo.png&quot; alt=&quot;Merqivoc&quot; width=&quot;360&quot;&gt;&lt;/p&gt;
 
-<h3 align="center">Aplikasi kasir Android dan Windows untuk toko, kafe, dan warung</h3>
-<p align="center"><i>Smart Business, Made Easy.</i></p>
+&lt;h3 align=&quot;center&quot;&gt;Offline-first Point of Sale (POS) app for Android and Windows&lt;/h3&gt;
+&lt;p align=&quot;center&quot;&gt;&lt;i&gt;Smart Business, Made Easy.&lt;/i&gt;&lt;/p&gt;
 
-Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline**: penjualan, stok, dan laporan berjalan di perangkat tanpa akun dan tanpa internet. Internet hanya dipakai secara opsional untuk memeriksa pembaruan aplikasi.
+&lt;p align=&quot;center&quot;&gt;
+  &lt;a href=&quot;README.md&quot;&gt;Bahasa Indonesia&lt;/a&gt; • &lt;b&gt;English&lt;/b&gt;
+&lt;/p&gt;
 
-## Unduh
+Merqivoc Cashier is an **offline-first** point of sale (POS) application built for shops, cafes, and small businesses. Sales, inventory, queue management, and reports run locally on your device with no account and no internet required. Internet is only used optionally to check for app updates.
 
-Buka halaman [Releases](https://github.com/fathul-oi/Merqivoc-pos/releases), lalu pilih berkas sesuai perangkat:
+## Download
 
-| Perangkat | Unduh Langsung | Cara pasang |
+Choose the installer for your device (each platform uses its own independent version tag):
+
+| Device | Direct Download | How to install |
 |---|---|---|
-| **Android** (HP atau tablet) | [Unduh MERQIVOC.apk](https://github.com/fathul-oi/Merqivoc-pos/releases/download/android-latest/MERQIVOC.apk) | Ketuk file yang terunduh, lalu izinkan pemasangan dari sumber tersebut |
-| **Windows** 10/11 64-bit (PC atau laptop) | [Unduh Merqivoc-Setup.exe](https://github.com/fathul-oi/Merqivoc-pos/releases/download/windows-latest/Merqivoc-Setup.exe) | Buka file `.exe`; jika muncul SmartScreen, pilih *More info* lalu *Run anyway* |
+| **Android** (phone or tablet) | [Download MERQIVOC.apk](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Ffathul-oi%2FMerqivoc-pos%2Freleases%2Fdownload%2Fandroid-latest%2FMERQIVOC.apk) | Tap the downloaded file and allow installation from this source |
+| **Windows** 10/11 64-bit (PC or laptop) | [Download Merqivoc-Setup.exe](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Ffathul-oi%2FMerqivoc-pos%2Freleases%2Fdownload%2Fwindows-latest%2FMerqivoc-Setup.exe) | Run the `.exe` installer; if SmartScreen appears, click *More info* then *Run anyway* |
 
-| Kemampuan | Android | Windows |
+| Capability | Android | Windows |
 |---|---|---|
-| Cetak struk | Printer Bluetooth atau cetak sistem | Cetak sistem (printer yang terpasang di Windows) |
-| Scan barcode | Kamera atau alat scan | Alat scan USB atau webcam |
+| Receipt printing | Bluetooth printer or system print | System print (printers installed in Windows) |
+| Barcode scanning | Camera or USB/Bluetooth scanner | USB scanner or webcam |
 
-Data Android dan Windows **tidak tersinkron**. Pindahkan lewat backup lalu restore.
+Data on Android and Windows is **not automatically synced**. Transfer data between devices using **Backup & Restore**.
 
-## Tampilan
+## Screenshots
 
-| Beranda | Mode gelap | Kasir | Antrian |
+| Home | Dark Mode | Cashier | Queue |
 |---|---|---|---|
-| ![Beranda](docs/screenshots/beranda.png) | ![Mode gelap](docs/screenshots/beranda-gelap.png) | ![Kasir](docs/screenshots/kasir.png) | ![Antrian](docs/screenshots/antrian.png) |
+|  |  |  |  |
 
-| Layar antrian | Denah meja | Panduan | Pengaturan |
+| Queue Display | Table Layout | User Guide | Settings |
 |---|---|---|---|
-| ![Layar antrian](docs/screenshots/layar-antrian.png) | ![Denah meja](docs/screenshots/meja.png) | ![Panduan](docs/screenshots/panduan.png) | ![Pengaturan](docs/screenshots/pengaturan.png) |
+|  |  |  |  |
 
-> Screenshot diambil di browser dengan data contoh. Tampilan di perangkat Android bisa sedikit berbeda.
+> Screenshots were captured in a browser using sample data. Appearance on Android devices may vary slightly.
 
-## Fitur
+## Features
 
-### Penjualan
-- Pembayaran tunai dan QRIS (pembayaran QRIS dicek manual oleh kasir)
-- Kasbon (belum lunas) dengan data pelanggan, dan pelunasan dari Riwayat
-- Diskon dan promo per barang
-- Struk, cetak ke printer Bluetooth thermal, atau unduh sebagai gambar
-- Scan barcode/QR dengan kamera atau alat scan USB/Bluetooth
+### Sales & Cashier
+- Cash and QRIS payments (QRIS payments are verified manually by the cashier)
+- Store credit / tabs (*kasbon*) with customer details and repayment tracking in History
+- Product discounts, promotions, and **tiered wholesale pricing**
+- Receipts printable via Bluetooth thermal printer, system print, or downloadable image
+- Camera and USB/Bluetooth barcode & QR scanning
+- Fast cached search and debounced filtering for large product catalogs
 
-### Antrian
-- Nomor otomatis 001, 002, dan seterusnya, dengan jam reset yang bisa diatur
-- Tiket antrian, panel enam status, dan layar panggilan dengan suara
+### Queue & Store Display
+- Automatic sequential ticket numbers (`001`, `002`, ...) with configurable daily reset time
+- Queue tickets, six-status management panel, and voice announcements
+- **Local Store Display Pairing**: Local Wi-Fi (QR code + 6-digit PIN) and Locked Bluetooth options so customers can watch a dedicated TV/tablet screen without flipping the cashier's device
 
-### Produk dan stok
-- Foto produk, kategori berikon, label QR, stok masuk, dan peringatan stok menipis
-- Harga beli hanya terlihat oleh pemilik
+### Products & Inventory
+- Product photos, categorized icons, QR labels, stock-in tracking, and low-stock alerts
+- Cost price visible only to the owner role
 
-### Laporan
-- Penjualan, keuntungan kotor, produk terlaris, dan metode pembayaran
+### Reports & Assistant
+- Sales, gross profit, payment method breakdown, top-selling products, and **1-page PDF export** (offline print-to-PDF)
+- **Qivo Offline Assistant**: interactive first-time tour, compact floating mini bubble, and instant offline feature finder (can be turned off anytime in **Settings → Asisten Qivo**)
+- Beginner-friendly error messages explaining both the issue and how to fix it
 
-### Tim dan tempat
-- Peran pemilik, admin, dan kasir dengan PIN, shift, serta kinerja karyawan
-- Denah meja (persegi, persegi panjang, lingkaran) dan reservasi, bisa dimatikan
+### Security & Offline Data
+- Local **IndexedDB** storage with backup & restore confirmation
+- Owner & staff PIN protection using **PBKDF2-SHA256** (random salt, 310,000 iterations), constant-time hash comparison, and escalating lockout for repeated failed attempts
+- Recovery code protection with rate limiting
+- Strict Content Security Policy (CSP) enabled for the Windows desktop build
 
-- Pairing dengan kode yang berlaku 5 menit; data dikirim terenkripsi
+## Build & Release Workflows
 
-### Lainnya
-- Mode terang dan gelap, Bahasa Indonesia dan English (sebagian teks baru belum diterjemahkan)
-- Logo toko dengan hapus latar, pilihan mata uang (tanpa konversi nilai)
-- Panduan pengguna dengan pencarian, riwayat pembaruan, backup dan restore
+Android and Windows releases are versioned independently using GitHub Actions:
 
-## Palet warna
+- **Android APK (`.github/workflows/apk.yml`):** creates archive release `android-v<VERSION>` and updates rolling tag `android-latest` with `MERQIVOC.apk`.
+- **Windows EXE (`.github/workflows/windows.yml`):** creates archive release `windows-v<VERSION>` and updates rolling tag `windows-latest` with `Merqivoc-Setup.exe`.
 
-`#0A0F14` · `#0F3D3E` · `#2E6F73` · `#7FB3B8` · `#EADCC8` · `#C6601F`
+## Tech Stack
 
-## Teknologi
+HTML, CSS, vanilla JavaScript, IndexedDB, Service Worker (PWA), Capacitor 8 + custom Android Java plugin (`MerqivocPlugin.java`), Tauri 2 (Windows), `html5-qrcode`, `qrcode.js`, and `jsQR`.
 
-HTML, CSS, JavaScript vanilla, Capacitor 8 dan plugin Android (Java), Tauri 2 (Windows), IndexedDB, html5-qrcode, qrcode.js, jsQR.
+## Testing
 
-## Menjalankan untuk pengembangan
-
-Butuh Node.js 22. Build Android juga butuh JDK 21, Android SDK, dan Python 3 dengan Pillow.
+Run the automated test suite locally with Node.js:
 
 ```bash
-npm install
-python3 -m http.server -d www 8000   # buka http://localhost:8000
+node --test tests/
 ```
-
-## Build Android (APK)
-
-Lewat GitHub Actions (disarankan):
-
-1. Isi repository secrets `KUNCI_BASE64` (keystore PKCS12 dalam base64) dan `KUNCI_SANDI`.
-2. Tulis catatan rilis di `CATATAN.md`.
-3. Jalankan workflow **Buat APK Merqivoc Cashier** dan isi nomor versi.
-
-Build lokal (hasilnya belum ditandatangani):
-
-```bash
-npx cap add android
-python3 tools/siapkan.py 1.0.0 1
-npx cap sync android
-cd android && ./gradlew assembleRelease
-```
-
-## Build Windows (installer)
-
-Versi Windows memakai [Tauri 2](https://tauri.app) dengan WebView2.
-
-Jalankan workflow **Buat aplikasi Windows** di GitHub Actions dan isi nomor versi yang sama dengan APK. Hasilnya `Merqivoc-Setup.exe` di halaman rilis.
-
-## Struktur proyek
-
-```
-www/       aplikasi web (index.html dan modul JavaScript)
-native/    kode Android: cetak Bluetooth dan simpan berkas
-desktop/   pembungkus Windows (Tauri)
-tools/     skrip persiapan Android
-docs/      screenshot
-```
-
-Modul dimuat sebagai script biasa dan modul yang belakangan memperluas fungsi sebelumnya, jadi **urutan `<script>` di `index.html` penting**.
-
-## Data dan keamanan
-
-- Data usaha disimpan di IndexedDB `kasir`; preferensi di localStorage.
-- PIN bersifat opsional dan disimpan sebagai hash PBKDF2. PIN pendek tetap bisa ditebak jika penyimpanan perangkat diambil.
-- Tanpa PIN, siapa pun yang memegang perangkat bisa membuka menu pemilik.
-- Berkas backup **tidak dienkripsi** dan tidak memuat PIN karyawan. Simpan di tempat aman.
-
-## Keterbatasan
-
-- Data tidak tersinkron antarperangkat; antrian hanya ada di satu perangkat.
-- Membatalkan antrian tidak membatalkan transaksi atau mengembalikan stok.
-- Belum ada tes otomatis.
-
-## Pemecahan masalah
-
-- Kamera tidak terbuka: izinkan akses kamera.
-- Printer tidak muncul: pasangkan dulu di Bluetooth Android.
-- "Server menolak (401)": pasang aturan database.
-
-## Kontribusi
-
-Buka issue lebih dulu, buat perubahan kecil, dan uji penjualan, backup, serta restore sebelum mengirim pull request.
-
-## Lisensi
-
-Belum ada lisensi yang dipilih, sehingga seluruh hak dipegang oleh pembuat.
-
-Dikembangkan oleh [fathul-oi](https://github.com/fathul-oi).
