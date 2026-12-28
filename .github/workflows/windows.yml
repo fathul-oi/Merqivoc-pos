@@ -1,0 +1,40 @@
+name: Buat aplikasi Windows
+on:
+  workflow_dispatch:
+    inputs:
+      versi:
+        description: Nomor versi, samakan dengan APK, misalnya 1.0.0
+        required: true
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    env:
+      VERSI: ${{ inputs.versi }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Rakit
+        run: |
+          printf "window.VERSI='%s';window.REPO='%s';\n" "$VERSI" "$GITHUB_REPOSITORY" > www/versi.js
+          node -e 'const fs=require("fs"),f="desktop/src-tauri/tauri.conf.json",c=JSON.parse(fs.readFileSync(f));c.version=process.env.VERSI;fs.writeFileSync(f,JSON.stringify(c))'
+          cd desktop
+          npm install
+          npx tauri icon ../www/icon-512.png
+          npx tauri build
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe ../Merqivoc-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Merqivoc-Windows
+          path: Merqivoc-Setup.exe
+      - name: Lampirkan ke rilis
+        run: |
+          gh release view "v$VERSI" || gh release create "v$VERSI" --title "Merqivoc Cashier v$VERSI" --notes-file CATATAN.md --latest=false
+          gh release upload "v$VERSI" Merqivoc-Setup.exe --clobber
