@@ -9,10 +9,10 @@ Merqivoc Cashier adalah aplikasi point of sale (POS) yang **mengutamakan offline
 
 Buka halaman [Releases](https://github.com/fathul-oi/Merqivoc-pos/releases), lalu pilih berkas sesuai perangkat:
 
-| Perangkat | Berkas | Cara pasang |
+| Perangkat | Unduh Langsung | Cara pasang |
 |---|---|---|
-| **Android** (HP atau tablet) | `MERQIVOC.apk` | Buka berkas, lalu izinkan pemasangan dari sumber tersebut |
-| **Windows** 10/11 64-bit (PC atau laptop) | `Merqivoc-Setup.exe` | Jalankan; jika muncul SmartScreen, pilih *More info* lalu *Run anyway* |
+| **Android** (HP atau tablet) | [Unduh MERQIVOC.apk](https://github.com/fathul-oi/Merqivoc-pos/releases/download/android-latest/MERQIVOC.apk) | Ketuk file yang terunduh, lalu izinkan pemasangan dari sumber tersebut |
+| **Windows** 10/11 64-bit (PC atau laptop) | [Unduh Merqivoc-Setup.exe](https://github.com/fathul-oi/Merqivoc-pos/releases/download/windows-latest/Merqivoc-Setup.exe) | Buka file `.exe`; jika muncul SmartScreen, pilih *More info* lalu *Run anyway* |
 
 | Kemampuan | Android | Windows |
 |---|---|---|
