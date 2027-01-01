@@ -3,9 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       versi:
-        description: Nomor versi, misalnya 1.0.0
+        description: Nomor versi, samakan dengan Windows (misalnya 1.4.0)
         required: true
-        default: 1.0.0
 permissions:
   contents: write
 jobs:

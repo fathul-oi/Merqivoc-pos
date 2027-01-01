@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       versi:
-        description: Nomor versi Windows (terpisah dari Android), misalnya 1.0.0
+        description: Nomor versi, samakan dengan Android (misalnya 1.4.0)
         required: true
 permissions:
   contents: write
