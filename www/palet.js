@@ -1,11 +1,11 @@
 // Palet resmi, ringkasan bisnis di dasbor, dan riwayat pembaruan
 (()=>{
 document.head.insertAdjacentHTML('beforeend',`<style>
-:root{--navy:#0A0F14;--deep:#0F3D3E;--teal:#2E6F73;--aqua:#7FB3B8;--cream:#EADCC8;--warn:#C6601F}
+:root{--navy:#0A0F14;--deep:#0F3D3E;--teal:#2E6F73;--aqua:#7FB3B8;--cream:#EADCC8;--warn:#A33A2A}
 :root[data-mode=light]{--bg:#EADCC8;--card:color-mix(in srgb,#EADCC8 80%,#7FB3B8);--ink:#0F3D3E;--mut:color-mix(in srgb,#2E6F73 55%,#0F3D3E);--line:#2E6F7340;--acc:#2E6F73}
 :root[data-mode=dark]{--bg:#0F3D3E;--card:color-mix(in srgb,#0F3D3E 68%,#2E6F73);--ink:#EADCC8;--mut:color-mix(in srgb,#7FB3B8 60%,#EADCC8);--line:#7FB3B855;--acc:#7FB3B8}
-:root[data-mode] :is(#pay,#bayarbar button,.q-utama,.fab){background:#C6601F!important;color:#EADCC8!important}
-:root[data-mode] #bn [aria-current]{background:#C6601F;color:#EADCC8}
+:root[data-mode] :is(#pay,#bayarbar button,.q-utama,.fab){background:#2E6F73!important;color:#EADCC8!important}
+:root[data-mode] #bn [aria-current]{background:#2E6F73;color:#EADCC8}
 :root[data-mode] .ubin .ik{background:#2E6F73;color:#EADCC8}
 input::placeholder{color:var(--mut)}
 :root[data-mode] .del{color:var(--warn)}
@@ -31,8 +31,8 @@ const berandaP=beranda;beranda=()=>{berandaP();
 // Riwayat pembaruan diambil dari GitHub Releases, sumber yang sama dengan notifikasi update
 async function riwayatVersi(){view.innerHTML='<h2>Riwayat pembaruan</h2><div id="rv2"><small>Memuat...</small></div><div class="row"><button id="cu">Periksa pembaruan</button><button class="alt" id="kb">Kembali</button></div>';
  $('#kb').onclick=()=>show('atur');$('#cu').onclick=()=>navigator.onLine?cekUpdate(true):say('Pemeriksaan pembaruan memerlukan internet.');
- let daftar,offline=false;try{const r=await fetch('https://api.github.com/repos/'+window.REPO+'/releases?per_page=15');if(!r.ok)throw 0;daftar=(await r.json()).map(j=>({v:j.tag_name,t:j.published_at,isi:j.body||''}));localStorage.setItem('merqivoc-rilis',JSON.stringify(daftar))}
- catch{offline=true;try{daftar=JSON.parse(localStorage.getItem('merqivoc-rilis'))}catch{}}
+ let daftar,offline=false;try{const r=await fetch('https://api.github.com/repos/'+window.REPO+'/releases?per_page=30');if(!r.ok)throw 0;daftar=rilisPerangkat(await r.json()).map(j=>({v:'Versi '+j.versi,t:j.published_at,isi:j.body||''}));localStorage.setItem('merqivoc-rilis2',JSON.stringify(daftar))}
+ catch{offline=true;try{daftar=JSON.parse(localStorage.getItem('merqivoc-rilis2'))}catch{}}
  const el=$('#rv2');if(!el)return;el.innerHTML=(offline?'<p class="kartu peringatan">Tidak bisa memuat. Riwayat terbaru memerlukan internet.</p>':'')+(daftar||[]).map(d=>`<div class="kartu"><h2>${esc(d.v)}</h2><small>${new Date(d.t).toLocaleDateString(BRAND.locale,{day:'numeric',month:'long',year:'numeric'})}</small><p style="white-space:pre-line">${esc(d.isi)}</p></div>`).join('')}
 const settingsP=settings;settings=()=>{settingsP();const acuan=$('#mu')?.closest('.kartu');if(!acuan)return;const s=document.createElement('section');s.className=acuan.className;
  s.innerHTML=`<h2>Pembaruan aplikasi</h2><p><small>Versi ${esc(window.VERSI||'pengembangan')}. Lihat apa yang baru di setiap versi.</small></p><button type="button">Riwayat pembaruan</button>`;s.querySelector('button').onclick=riwayatVersi;acuan.after(s)};

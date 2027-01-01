@@ -1,3 +1,16 @@
+VERSI 1.4.0
+
+Perbaikan
+• Tombol "Unduh pembaruan" sekarang membuka unduhan di browser
+• Nomor versi pembaruan tidak lagi tertukar antara Android dan Windows
+
+Tampilan
+• Warna hijau yang lebih serasi, tanpa latar oranye
+• Pilihan model bisnis lebih besar dan rapi
+• Gambar Qivo di pencarian fitur sudah diperbaiki
+• Ikon model bisnis diganti dan kartu Perangkat & Printer dirapikan
+
+---
 VERSI 1.3.0 — Tahap C: Harga Grosir Bertingkat & Ekspor Laporan PDF
 
 Fitur Baru

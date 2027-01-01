@@ -128,7 +128,7 @@
         <small style="display:block;margin-bottom:10px;opacity:.7">Langkah ${langkah + 1} dari ${TOUR.length}</small>
         <div class="row" style="justify-content:center">
           <button type="button" class="alt" id="qt-skip">Lewati</button>
-          <button type="button" id="qt-next" style="background:#E06D2B;color:#fff">${langkah === TOUR.length - 1 ? 'Mulai pakai' : 'Lanjut →'}</button>
+          <button type="button" id="qt-next" style="background:#2E6F73;color:#fff">${langkah === TOUR.length - 1 ? 'Mulai pakai' : 'Lanjut →'}</button>
         </div>
       </div>`;
     document.body.append(el);

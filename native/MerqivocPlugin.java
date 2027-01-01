@@ -96,6 +96,18 @@ public class MerqivocPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void buka(PluginCall call) {
+        String url = call.getString("url", "");
+        if (!url.startsWith("https://github.com/")) { call.reject("Alamat tidak diizinkan."); return; }
+        try {
+            getActivity().startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Tidak ada browser.");
+        }
+    }
+
+    @PluginMethod
     public void simpan(PluginCall call) {
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);

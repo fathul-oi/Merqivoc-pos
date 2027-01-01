@@ -37,10 +37,12 @@ window.pindai=async()=>{
 };
 window.pilihModel=()=>{
  const d=document.createElement('div');d.id='model';
- d.innerHTML=`<style>#model{position:fixed;inset:0;z-index:9999;overflow:auto;padding:24px;color:#fff;background:radial-gradient(at 15% 10%,#2E6F73,transparent 60%),radial-gradient(at 90% 90%,#C6601F,transparent 55%),#0F3D3E}
-#model>div{max-width:720px;margin:auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#model h2,#model p{grid-column:1/-1;margin:0;color:inherit}
-#model button{min-height:92px;text-align:left;padding:16px;border-radius:18px;color:#fff;background:#ffffff1f;border:1px solid #ffffff40;box-shadow:inset 0 1px #ffffff59;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .15s}
-#model button:hover{transform:translateY(-2px)}#model button:active{transform:scale(.97)}</style><div role="dialog" aria-modal="true"><h2>${T('Pilih model bisnis','Choose your business model')}</h2><p aria-live="polite">${T('Data lama tidak dihapus.','Your data is kept.')}</p>${Object.entries(MODE).map(([k,m])=>`<button data-m="${k}"><img src="assets/icons/mode-${k}.svg" alt="" width="32" height="32"><br><b>${en?m[1]:m[0]}</b></button>`).join('')}</div>`;
+ d.innerHTML=`<style>#model{position:fixed;inset:0;z-index:9999;overflow:auto;display:flex;padding:24px;color:#fff;background:linear-gradient(160deg,#175759,#0F3D3E 55%,#0A2B2C)}
+#model>div{width:100%;max-width:760px;margin:auto;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}#model h2,#model p{grid-column:1/-1;margin:0;color:inherit;text-align:center}
+#model button{display:flex;align-items:center;gap:16px;min-height:96px;text-align:left;padding:18px 20px;border-radius:18px;color:#fff;background:#ffffff1a;border:1px solid #ffffff38;transition:transform .15s,background .15s}
+#model button:last-child:nth-of-type(odd){grid-column:1/-1}#model img{flex:none;box-sizing:border-box;width:56px;height:56px;padding:12px;border-radius:16px;background:#2E6F73;box-shadow:inset 0 1px #ffffff30}#model b{font-size:17px}
+@media(max-width:520px){#model>div{grid-template-columns:1fr}}
+#model button:hover{background:#ffffff2e}#model button:focus-visible{outline:3px solid #7FB3B8}#model button:active{transform:scale(.97)}</style><div role="dialog" aria-modal="true"><h2>${T('Pilih model bisnis','Choose your business model')}</h2><p aria-live="polite">${T('Data lama tidak dihapus.','Your data is kept.')}</p>${Object.entries(MODE).map(([k,m])=>`<button data-m="${k}"><img src="assets/icons/mode-${k}.svg" alt="" width="40" height="40"><b>${en?m[1]:m[0]}</b></button>`).join('')}</div>`;
  d.onclick=async e=>{const k=e.target.closest('[data-m]')?.dataset.m;if(!k)return;
   if(mode&&k!=mode&&!confirm(T('Ganti model bisnis dan muat ulang?','Switch business model and reload?')))return d.remove();
   const p=d.querySelector('p');p.textContent=T('Mengunduh modul…','Downloading module…');

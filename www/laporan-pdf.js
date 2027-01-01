@@ -52,7 +52,7 @@
     el.innerHTML = `
       <div class="pdf-sheet" style="max-width:720px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(15,61,62,.14);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(15,61,62,.1)">
         <div class="no-print" style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px">
-          <button type="button" id="pdf-cetak" style="background:#E06D2B;color:#fff">Cetak / Simpan PDF</button>
+          <button type="button" id="pdf-cetak" style="background:#2E6F73;color:#fff">Cetak / Simpan PDF</button>
           <button type="button" class="alt" id="pdf-tutup">Tutup</button>
         </div>
         <div style="border-bottom:2px solid #0F3D3E;padding-bottom:12px;margin-bottom:16px">

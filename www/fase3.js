@@ -88,7 +88,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .ubin .ik,.ubin [aria-pressed] .ik{background:var(--ikon);color:var(--onikon)}
 #view>h2.judul,#view>h2:first-child{font-size:24px}
 #view>h2.sapa{font-size:30px}#view>.toko img{width:88px;height:88px;object-fit:contain;background:#EADCC8;border-radius:14px}#view>.toko b{font-size:22px}
-button.lunas{background:#0F3D3E!important;color:#EADCC8}button.belum{background:#C6601F!important;color:#EADCC8}button.lunas:disabled,button.belum:disabled{opacity:.3}
+button.lunas{background:#0F3D3E!important;color:#EADCC8}button.belum{background:#A33A2A!important;color:#EADCC8}button.lunas:disabled,button.belum:disabled{opacity:.3}
 #pilihan>div>button,#hu>button{display:block;width:100%;margin-top:10px}
 .dua>button{flex:1}.tanya{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ikon);color:var(--onikon)}
 .fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;font-size:30px;padding:0;z-index:4}
@@ -123,7 +123,7 @@ details label img{width:52px;height:52px;flex:none;object-fit:cover;border-radiu
 .bingkai{position:relative}.kanvas{touch-action:pan-x pan-y}
 .fab-meja{position:absolute;right:14px;bottom:14px;z-index:2;width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--ikon);color:var(--onikon);box-shadow:0 6px 16px #0A0F1477}
 .fab-meja .ik{width:30px;height:30px;margin:0}
-:root[data-kaca]{--a:color-mix(in srgb,var(--pri),#C6601F 35%);--b:color-mix(in srgb,var(--aks),#C6601F 25%);--c:color-mix(in srgb,var(--pri),#7FB3B8 45%)}
+:root[data-kaca]{--a:color-mix(in srgb,var(--pri),#175759 35%);--b:color-mix(in srgb,var(--aks),#175759 25%);--c:color-mix(in srgb,var(--pri),#7FB3B8 45%)}
 :root[data-kaca] body{background:var(--bg)}
 :root[data-kaca] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 18%,var(--a) 0 12%,transparent 38%),radial-gradient(circle at 92% 34%,var(--b) 0 8%,transparent 34%),radial-gradient(circle at 25% 68%,var(--c) 0 12%,transparent 40%),radial-gradient(circle at 85% 90%,var(--a) 0 10%,transparent 36%),var(--bg)}
 :root[data-kaca] :is(header,nav,.kartu,.item,.stat,.ubin button,#ch button,.balon,#pilihan>div,.seg label,input:not([type=checkbox],[type=radio],[type=color]),textarea,button.alt,button.pilih){background:linear-gradient(135deg,#EADCC830,#EADCC80a 55%,#EADCC818)!important;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid #EADCC84d!important;box-shadow:inset 0 1px 0 #EADCC866,inset 0 -1px 0 #EADCC81a,0 8px 24px #0A0F1433}

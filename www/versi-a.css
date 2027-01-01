@@ -2,7 +2,7 @@
 :root {
   --pri: #0F3D3E;
   --pri-soft: #1B5A5C;
-  --aks: #E06D2B;
+  --aks: #7FB3B8;
   --ok: #1E8E5A;
   --warn: #D97706;
   --bad: #C0392B;
@@ -87,7 +87,7 @@ button.del {
   background: var(--aks) !important;
   color: #FFFFFF !important;
   border-radius: 16px !important;
-  box-shadow: 0 6px 18px rgba(224, 109, 43, 0.28);
+  box-shadow: 0 6px 18px rgba(127, 179, 184, 0.28);
 }
 
 .q-status-pill {
@@ -230,7 +230,7 @@ input, select {
 }
 #layar .q-besar strong {
   color: #F6F2EB;
-  text-shadow: 0 8px 36px rgba(224, 109, 43, 0.28);
+  text-shadow: 0 8px 36px rgba(127, 179, 184, 0.28);
 }
 #layar .q-bawah > div:last-child b {
   color: #5CE09B;
@@ -271,7 +271,7 @@ input, select {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #E06D2B;
+  background: #2E6F73;
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 800;
@@ -420,7 +420,7 @@ input, select {
 .qv-spotlight {
   position: relative !important;
   z-index: 76 !important;
-  box-shadow: 0 0 0 4px #E06D2B, 0 0 0 10px rgba(224, 109, 43, 0.35) !important;
+  box-shadow: 0 0 0 4px #7FB3B8, 0 0 0 10px rgba(127, 179, 184, 0.35) !important;
   animation: qvPulse 1.1s ease-in-out infinite !important;
 }
 
@@ -433,8 +433,8 @@ input, select {
   50% { transform: translateY(-6px); }
 }
 @keyframes qvPulse {
-  0%, 100% { box-shadow: 0 0 0 4px #E06D2B, 0 0 0 8px rgba(224, 109, 43, 0.28); }
-  50% { box-shadow: 0 0 0 4px #E06D2B, 0 0 0 14px rgba(224, 109, 43, 0.12); }
+  0%, 100% { box-shadow: 0 0 0 4px #7FB3B8, 0 0 0 8px rgba(127, 179, 184, 0.28); }
+  50% { box-shadow: 0 0 0 4px #7FB3B8, 0 0 0 14px rgba(127, 179, 184, 0.12); }
 }
 @media (prefers-reduced-motion: reduce) {
   .qv-point-img, .qv-tour-card img, .qv-spotlight, .qv-card {
@@ -453,7 +453,7 @@ summary { min-height: 44px; display: flex; align-items: center; }
 #bahasa{position:fixed;inset:0;z-index:98;display:flex;overflow:auto;padding:24px;background:linear-gradient(150deg,#0F3D3E,#0A0F14)}
 #bahasa>i{position:fixed;border-radius:50%;width:58vmin;height:58vmin;animation:apung 7s ease-in-out infinite alternate}
 #bahasa>i:nth-of-type(1){background:#2E6F73;top:-8vmin;left:8%}
-#bahasa>i:nth-of-type(2){background:#C6601F;bottom:-10vmin;right:10%;animation-delay:-3s}
+#bahasa>i:nth-of-type(2){background:#175759;bottom:-10vmin;right:10%;animation-delay:-3s}
 #bahasa>i:nth-of-type(3){background:#7FB3B8;width:30vmin;height:30vmin;top:48%;left:18%;animation-delay:-5s}
 @keyframes apung{to{transform:translate(5vmin,-6vmin) scale(1.08)}}
 #bahasa .kaca{position:relative;margin:auto;width:100%;max-width:380px;padding:28px 24px;text-align:center;color:#fff;border-radius:32px;background:linear-gradient(135deg,#ffffff38,#ffffff0d);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -12px 28px #ffffff14,0 24px 60px #0008;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:muncul .5s both}
@@ -463,3 +463,8 @@ summary { min-height: 44px; display: flex; align-items: center; }
 #bahasa button:hover{background:#ffffff45}
 #bahasa small{display:block;color:inherit;font-weight:400;opacity:.8}
 :root[data-mode] #view .stat.utama{background:linear-gradient(135deg,#2E6F73,#0F3D3E)!important;color:#EADCC8!important}:root[data-mode] #view .stat.utama :is(small,b){color:#EADCC8;opacity:1}
+
+/* Kartu "Perangkat & Printer" disamakan dengan kartu pengaturan lain */
+#view button.kategori[data-k="perangkat"]>svg.ik{display:none}
+:root[data-mode] #view button.kategori[data-k="perangkat"]{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;gap:normal}
+:root[data-mode] #view button.kategori[data-k="perangkat"]>:is(b,small){text-align:left!important;margin:0!important}

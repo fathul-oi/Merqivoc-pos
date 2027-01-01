@@ -13,6 +13,18 @@ fn layar_kirim(data: String) {
     layar::isi(data)
 }
 
+#[tauri::command]
+fn buka_unduhan(url: String) -> Result<(), String> {
+    if !url.starts_with("https://github.com/") {
+        return Err("Alamat tidak diizinkan.".into());
+    }
+    std::process::Command::new("rundll32")
+        .args(["url.dll,FileProtocolHandler", url.as_str()])
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| e.to_string())
+}
+
 fn main() {
     tauri::Builder::default()
         // satu jendela saja, supaya dua proses tidak menulis data yang sama
@@ -22,7 +34,7 @@ fn main() {
                 let _ = w.set_focus();
             }
         }))
-        .invoke_handler(tauri::generate_handler![layar_mulai, layar_kirim])
+        .invoke_handler(tauri::generate_handler![layar_mulai, layar_kirim, buka_unduhan])
         .run(tauri::generate_context!())
         .expect("aplikasi gagal dijalankan");
 }

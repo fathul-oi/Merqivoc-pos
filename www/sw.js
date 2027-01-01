@@ -1,5 +1,5 @@
 // Naikkan angka versi setiap kali ada file yang diubah
-const V='kasir-v40';
+const V='kasir-v42';
 const F=['./','index.html','manifest.webmanifest','qrcode.min.js','keamanan.js','fitur.js','db.js','menu.js','staf.js','kembali.js','shift.js','logo.png','logo.svg','icon.svg','brand.js','module-loader.js','ingat.js','assets/icons/mode-retail.svg','assets/icons/mode-fnb_dinein.svg','assets/icons/mode-fnb_qsr.svg','assets/icons/mode-service.svg','assets/icons/mode-laundry.svg','assets/icons/mode-ticketing.svg','assets/icons/mode-wholesale.svg','v2.js','ui.js','ux.js','fase3.js','tema.js','palet.js','lanjut.js','i18n.js','native.js','versi.js','update.js','pesan.js','perf.js','laporan-pdf.js','qivo.js','layar.html','versi-a.css','assets/qivo-wave.png','assets/qivo-bubble.png','assets/qivo-point.png','icon-192.png','icon-512.png','icon-maskable.png'];
 // Modul dan pemindai tidak di-precache; yang sudah pernah diunduh dibawa ke versi baru
 const OPSI=['grosir.js','meja.js','antrian.js','html5-qrcode.min.js','jsQR.js','modules/bersama.js','modules/service.js','modules/laundry.js','modules/ticketing.js'];
