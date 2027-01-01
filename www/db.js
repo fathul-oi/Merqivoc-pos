@@ -1,5 +1,5 @@
 // Penyimpanan skema 2: tabel terpisah, hanya menulis yang berubah, semua dalam satu transaksi
-const TABEL=['meta','produk','foto','trx'],META=['toko','pin','mode','pemulihan','gagal','kunci','kasirAktif','karyawan','diskon','staf','sesi','stokLog','shift','meja','kunjungan','reservasi','fitur','antrian','uang','ikonKat','denahKasir','qivo'];
+const TABEL=['meta','produk','foto','trx'],META=['toko','pin','mode','pemulihan','gagal','kunci','kasirAktif','karyawan','diskon','staf','sesi','stokLog','shift','meja','kunjungan','reservasi','fitur','antrian','uang','ikonKat','denahKasir','qivo','servis','laundry','tiket'];
 let tercatat={meta:new Map,produk:new Map,foto:new Map,trx:new Map},tulisUlang=true;
 const sama=(a,b)=>a&&a.length===b.length&&a.every((v,i)=>v===b[i]);
 function beriId(){const ada=new Set;(data.trx||[]).forEach((t,i)=>{if(!t.id||ada.has(t.id))t.id=(globalThis.crypto?.randomUUID?crypto.randomUUID().slice(0,13):t.waktu.toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,'0')).join(''));ada.add(t.id);

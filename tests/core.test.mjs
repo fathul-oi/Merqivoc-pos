@@ -23,7 +23,7 @@ test('Versi aplikasi konsisten 1.3.0 di semua file konfigurasi', () => {
   assert.equal(pkg.version, '1.3.0');
   assert.equal(tauri.version, '1.3.0');
   assert.match(read('www/versi.js'), /VERSI='1\.3\.0'/);
-  assert.match(read('www/sw.js'), /kasir-v39/);
+  assert.match(read('www/sw.js'), /kasir-v40/);
 });
 
 test('CSP Tauri aktif dan aset Qivo + Versi A tersedia', () => {

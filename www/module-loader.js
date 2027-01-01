@@ -4,9 +4,9 @@ const MODULE_BASE_URL='https://fathul-oi.github.io/Merqivoc-pos/www/modules/';
 const MODE={retail:['Toko & Ritel','Retail & Store',['grosir.js']],
  fnb_dinein:['Kafe & Resto','Cafe & Restaurant',['meja.js','antrian.js']],
  fnb_qsr:['Saji Cepat & Stan','Quick Service & Booth',['antrian.js']],
- service:['Jasa & Perawatan','Service & Care',[]],
- laundry:['Laundry & Cetak','Laundry & Print',[]],
- ticketing:['Tiket & Wahana','Ticketing & Venue',[]],
+ service:['Jasa & Perawatan','Service & Care',['modules/bersama.js','modules/service.js']],
+ laundry:['Laundry & Cetak','Laundry & Print',['modules/bersama.js','modules/laundry.js']],
+ ticketing:['Tiket & Wahana','Ticketing & Venue',['modules/bersama.js','modules/ticketing.js']],
  wholesale:['Grosir & Agen','Wholesale & Agent',['grosir.js']]};
 const baca=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const mode=baca('merqivoc-mode'),en=baca('merqivoc-bahasa')=='en',T=(id,e)=>en?e:id;
@@ -40,7 +40,7 @@ window.pilihModel=()=>{
  d.innerHTML=`<style>#model{position:fixed;inset:0;z-index:9999;overflow:auto;padding:24px;color:#fff;background:radial-gradient(at 15% 10%,#2E6F73,transparent 60%),radial-gradient(at 90% 90%,#C6601F,transparent 55%),#0F3D3E}
 #model>div{max-width:720px;margin:auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#model h2,#model p{grid-column:1/-1;margin:0;color:inherit}
 #model button{min-height:92px;text-align:left;padding:16px;border-radius:18px;color:#fff;background:#ffffff1f;border:1px solid #ffffff40;box-shadow:inset 0 1px #ffffff59;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .15s}
-#model button:hover{transform:translateY(-2px)}#model button:active{transform:scale(.97)}</style><div role="dialog" aria-modal="true"><h2>${T('Pilih model bisnis','Choose your business model')}</h2><p aria-live="polite">${T('Data lama tidak dihapus.','Your data is kept.')}</p>${Object.entries(MODE).map(([k,m])=>`<button data-m="${k}"><b>${en?m[1]:m[0]}</b>${m[2].length||['retail','wholesale'].includes(k)?'':'<br><small>'+T('Saat ini kasir dasar','Basic POS for now')+'</small>'}</button>`).join('')}</div>`;
+#model button:hover{transform:translateY(-2px)}#model button:active{transform:scale(.97)}</style><div role="dialog" aria-modal="true"><h2>${T('Pilih model bisnis','Choose your business model')}</h2><p aria-live="polite">${T('Data lama tidak dihapus.','Your data is kept.')}</p>${Object.entries(MODE).map(([k,m])=>`<button data-m="${k}"><img src="assets/icons/mode-${k}.svg" alt="" width="32" height="32"><br><b>${en?m[1]:m[0]}</b></button>`).join('')}</div>`;
  d.onclick=async e=>{const k=e.target.closest('[data-m]')?.dataset.m;if(!k)return;
   if(mode&&k!=mode&&!confirm(T('Ganti model bisnis dan muat ulang?','Switch business model and reload?')))return d.remove();
   const p=d.querySelector('p');p.textContent=T('Mengunduh modul…','Downloading module…');
